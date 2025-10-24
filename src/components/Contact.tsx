@@ -1,0 +1,204 @@
+import { useState } from "react";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
+
+const Contact = () => {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast({
+      title: "Message Sent!",
+      description: "We'll get back to you as soon as possible.",
+    });
+    setFormData({ name: "", email: "", phone: "", message: "" });
+  };
+
+  const contactInfo = [
+    {
+      icon: MapPin,
+      title: "Address",
+      content: "P.O. Box 7108, Accra – North, Ghana",
+    },
+    {
+      icon: Phone,
+      title: "Phone",
+      content: "0244539635 / 0208890901",
+    },
+    {
+      icon: Mail,
+      title: "Email",
+      content: "ikfrimpong123@yahoo.com",
+    },
+  ];
+
+  return (
+    <section id="contact" className="bg-secondary">
+      <div className="container mx-auto px-4">
+        <div className="max-w-6xl mx-auto">
+          {/* Section Header */}
+          <div className="text-center mb-16">
+            <div className="geometric-accent inline-block mb-4">
+              <h2 className="text-primary">Get In Touch</h2>
+            </div>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Ready to start your project? Contact us today for a consultation
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Contact Information */}
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-2xl font-bold text-primary mb-6">
+                  Contact Information
+                </h3>
+                <div className="space-y-6">
+                  {contactInfo.map((info, index) => {
+                    const Icon = info.icon;
+                    return (
+                      <div key={index} className="flex items-start space-x-4">
+                        <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                          <Icon className="h-6 w-6 text-white" />
+                        </div>
+                        <div>
+                          <div className="font-semibold text-primary mb-1">
+                            {info.title}
+                          </div>
+                          <div className="text-muted-foreground">
+                            {info.content}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="bg-card p-8 rounded-xl shadow-soft">
+                <h4 className="font-bold text-primary mb-4">Office Hours</h4>
+                <div className="space-y-2 text-muted-foreground">
+                  <div className="flex justify-between">
+                    <span>Monday - Friday:</span>
+                    <span className="font-semibold">8:00 AM - 5:00 PM</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Saturday:</span>
+                    <span className="font-semibold">9:00 AM - 2:00 PM</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Sunday:</span>
+                    <span className="font-semibold">Closed</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Map Placeholder */}
+              <div className="bg-card rounded-xl overflow-hidden shadow-soft h-64">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127074.72087209855!2d-0.2657!3d5.6037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9084b2b7a773%3A0xbed14ed8650e2dd3!2sAccra%2C%20Ghana!5e0!3m2!1sen!2s!4v1234567890"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Office Location"
+                />
+              </div>
+            </div>
+
+            {/* Contact Form */}
+            <div className="bg-card p-8 rounded-xl shadow-soft">
+              <h3 className="text-2xl font-bold text-primary mb-6">
+                Send Us a Message
+              </h3>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label className="block text-sm font-semibold text-foreground mb-2">
+                    Full Name *
+                  </label>
+                  <Input
+                    required
+                    value={formData.name}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
+                    placeholder="Your name"
+                    className="w-full"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-foreground mb-2">
+                    Email Address *
+                  </label>
+                  <Input
+                    required
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
+                    placeholder="your.email@example.com"
+                    className="w-full"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-foreground mb-2">
+                    Phone Number
+                  </label>
+                  <Input
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) =>
+                      setFormData({ ...formData, phone: e.target.value })
+                    }
+                    placeholder="0244539635"
+                    className="w-full"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-foreground mb-2">
+                    Message *
+                  </label>
+                  <Textarea
+                    required
+                    value={formData.message}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
+                    placeholder="Tell us about your project..."
+                    rows={6}
+                    className="w-full resize-none"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  className="w-full bg-gradient-gold hover:opacity-90 transition-opacity text-white py-6 text-lg"
+                >
+                  Send Message
+                  <Send className="ml-2 h-5 w-5" />
+                </Button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;
