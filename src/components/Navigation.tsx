@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTheme } from "@/components/theme-provider";
+import logo from "@/assets/logo.png";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,69 +36,106 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
         isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-soft"
-          : "bg-transparent"
+          ? "bg-background/95 backdrop-blur-md shadow-soft py-2"
+          : "bg-transparent py-4"
       }`}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-20">
+        <div className={`flex items-center justify-between transition-all duration-500 ${
+          isScrolled ? "h-16" : "h-20"
+        }`}>
           {/* Logo */}
-          <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 bg-gradient-gold rounded-lg flex items-center justify-center font-bold text-white text-xl">
-              IK
+          <button 
+            onClick={() => scrollToSection("#home")}
+            className="flex items-center space-x-3 group"
+          >
+            <div className={`transition-all duration-500 ease-in-out overflow-hidden rounded-lg ${
+              isScrolled ? "w-10 h-10" : "w-14 h-14"
+            }`}>
+              <img 
+                src={logo} 
+                alt="I.K. Frimpong Construction" 
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-lg leading-tight text-primary">
+              <span className={`font-bold leading-tight text-primary transition-all duration-500 ${
+                isScrolled ? "text-base" : "text-lg"
+              }`}>
                 I.K. Frimpong
               </span>
-              <span className="text-xs text-muted-foreground">
+              <span className={`text-muted-foreground transition-all duration-500 ${
+                isScrolled ? "text-[10px]" : "text-xs"
+              }`}>
                 Construction Co. Ltd.
               </span>
             </div>
-          </div>
+          </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
             {navLinks.map((link) => (
               <button
                 key={link.name}
                 onClick={() => scrollToSection(link.href)}
-                className="text-foreground hover:text-primary transition-colors font-medium"
+                className="relative text-foreground hover:text-primary transition-colors font-medium group py-2"
               >
                 {link.name}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-gold transition-all duration-300 group-hover:w-full"></span>
               </button>
             ))}
             <Button
               onClick={() => scrollToSection("#contact")}
-              className="bg-gradient-gold hover:opacity-90 transition-opacity"
+              className="bg-gradient-gold hover:opacity-90 transition-all duration-300 hover:scale-105"
             >
               Request Quote
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              className="ml-2"
+            >
+              <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+              <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <span className="sr-only">Toggle theme</span>
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
-          </button>
+          <div className="md:hidden flex items-center space-x-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            >
+              <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+              <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <span className="sr-only">Toggle theme</span>
+            </Button>
+            <button
+              className="p-2"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              {isMobileMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 bg-background/95 backdrop-blur-md">
+          <div className="md:hidden py-4 bg-background/95 backdrop-blur-md rounded-lg mt-2 animate-fade-in">
             {navLinks.map((link) => (
               <button
                 key={link.name}
                 onClick={() => scrollToSection(link.href)}
-                className="block w-full text-left py-3 px-4 hover:bg-secondary transition-colors"
+                className="block w-full text-left py-3 px-4 hover:bg-secondary transition-colors rounded-md"
               >
                 {link.name}
               </button>
