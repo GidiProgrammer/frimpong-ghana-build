@@ -4,7 +4,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-primary text-white">
+    <footer className="bg-slate-900 dark:bg-slate-950 text-white">
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-12 mb-12">
@@ -23,10 +23,10 @@ const Footer = () => {
                   </span>
                 </div>
               </div>
-              <p className="text-white/80 text-sm leading-relaxed mb-4">
+              <p className="text-gray-300 dark:text-gray-400 text-sm leading-relaxed mb-4">
                 Building with Integrity and Excellence since 2005.
               </p>
-              <p className="text-white/60 text-sm">
+              <p className="text-gray-400 dark:text-gray-500 text-sm">
                 Your trusted partner for construction and project management in Ghana.
               </p>
             </div>
@@ -44,7 +44,7 @@ const Footer = () => {
                             .querySelector(`#${link.toLowerCase()}`)
                             ?.scrollIntoView({ behavior: "smooth" })
                         }
-                        className="text-white/80 hover:text-accent transition-colors text-sm"
+                        className="text-gray-300 dark:text-gray-400 hover:text-accent transition-colors text-sm"
                       >
                         {link}
                       </button>
@@ -60,13 +60,13 @@ const Footer = () => {
               <ul className="space-y-4">
                 <li className="flex items-start space-x-3">
                   <MapPin className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                  <span className="text-white/80 text-sm">
+                  <span className="text-gray-300 dark:text-gray-400 text-sm">
                     P.O. Box 7108, Accra – North, Ghana
                   </span>
                 </li>
                 <li className="flex items-start space-x-3">
                   <Phone className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                  <div className="text-white/80 text-sm">
+                  <div className="text-gray-300 dark:text-gray-400 text-sm">
                     <div>0244539635</div>
                     <div>0208890901</div>
                   </div>
@@ -75,7 +75,7 @@ const Footer = () => {
                   <Mail className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
                   <a
                     href="mailto:ikfrimpong123@yahoo.com"
-                    className="text-white/80 hover:text-accent transition-colors text-sm"
+                    className="text-gray-300 dark:text-gray-400 hover:text-accent transition-colors text-sm"
                   >
                     ikfrimpong123@yahoo.com
                   </a>
@@ -85,13 +85,13 @@ const Footer = () => {
           </div>
 
           {/* Bottom Bar */}
-          <div className="border-t border-white/20 pt-8">
+          <div className="border-t border-gray-700 dark:border-gray-800 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-              <p className="text-white/60 text-sm text-center md:text-left">
+              <p className="text-gray-400 dark:text-gray-500 text-sm text-center md:text-left">
                 © {currentYear} I.K. Frimpong Construction Co. Ltd. All Rights
                 Reserved.
               </p>
-              <div className="flex items-center space-x-6 text-sm text-white/60">
+              <div className="flex items-center space-x-6 text-sm text-gray-400 dark:text-gray-500">
                 <button className="hover:text-accent transition-colors">
                   Privacy Policy
                 </button>

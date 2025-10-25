@@ -19,11 +19,11 @@ const Hero = () => {
           alt="Construction site"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/70 blueprint-pattern" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/85 to-slate-900/75 dark:from-slate-950/95 dark:via-slate-950/85 dark:to-slate-950/75 blueprint-pattern" />
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-4 relative z-10 text-center text-white">
+      <div className="container mx-auto px-4 relative z-10 text-center text-white dark:text-gray-50">
         <div className="max-w-4xl mx-auto space-y-8 animate-fade-up">
           <div className="space-y-4">
             <div className="inline-block px-4 py-2 bg-accent/20 backdrop-blur-sm rounded-full text-accent font-semibold text-sm animate-delay-100 animate-fade-up">
@@ -34,7 +34,7 @@ const Hero = () => {
               <br />
               and <span className="text-accent">Excellence</span>
             </h1>
-            <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto animate-delay-300 animate-fade-up">
+            <p className="text-xl md:text-2xl text-white/90 dark:text-gray-100 max-w-2xl mx-auto animate-delay-300 animate-fade-up">
               Leading construction and project management services across Ghana,
               delivering quality that stands the test of time.
             </p>
@@ -66,15 +66,15 @@ const Hero = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto pt-12 animate-delay-400 animate-fade-up">
             <div className="text-center">
               <div className="text-4xl font-bold text-accent">20+</div>
-              <div className="text-white/80 mt-1">Years Experience</div>
+              <div className="text-white/80 dark:text-gray-200 mt-1">Years Experience</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-accent">100+</div>
-              <div className="text-white/80 mt-1">Projects Completed</div>
+              <div className="text-white/80 dark:text-gray-200 mt-1">Projects Completed</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-accent">100%</div>
-              <div className="text-white/80 mt-1">Client Satisfaction</div>
+              <div className="text-white/80 dark:text-gray-200 mt-1">Client Satisfaction</div>
             </div>
           </div>
         </div>
