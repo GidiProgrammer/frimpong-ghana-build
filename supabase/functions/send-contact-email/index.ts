@@ -1,0 +1,98 @@
+import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { Resend } from "https://esm.sh/resend@4.0.0";
+
+const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+interface ContactEmailRequest {
+  name: string;
+  email: string;
+  phone?: string;
+  message: string;
+}
+
+const handler = async (req: Request): Promise<Response> => {
+  if (req.method === "OPTIONS") {
+    return new Response(null, { headers: corsHeaders });
+  }
+
+  try {
+    const { name, email, phone, message }: ContactEmailRequest = await req.json();
+
+    // Send email to the company
+    const emailResponse = await resend.emails.send({
+      from: "IKF Construction <onboarding@resend.dev>",
+      to: ["ikfrimpong123@yahoo.com"],
+      replyTo: email,
+      subject: `New Contact Form Submission from ${name}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #2c3e50;">New Contact Form Submission</h2>
+          <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ''}
+            <p><strong>Message:</strong></p>
+            <p style="white-space: pre-wrap;">${message}</p>
+          </div>
+          <p style="color: #7f8c8d; font-size: 12px;">This message was sent from your website contact form.</p>
+        </div>
+      `,
+    });
+
+    console.log("Email sent successfully:", emailResponse);
+
+    // Send confirmation email to the customer
+    await resend.emails.send({
+      from: "IKF Construction <onboarding@resend.dev>",
+      to: [email],
+      subject: "Thank you for contacting IKF Construction",
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #2c3e50;">Thank you for your message, ${name}!</h2>
+          <p>We have received your message and will get back to you as soon as possible.</p>
+          <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <p><strong>Your message:</strong></p>
+            <p style="white-space: pre-wrap;">${message}</p>
+          </div>
+          <p>Best regards,<br><strong>IKF Construction Team</strong></p>
+          <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 30px 0;">
+          <p style="color: #7f8c8d; font-size: 12px;">
+            P.O. Box 7108, Accra – North, Ghana<br>
+            Phone: 0244539635 / 0208890901<br>
+            Email: ikfrimpong123@yahoo.com
+          </p>
+        </div>
+      `,
+    });
+
+    return new Response(
+      JSON.stringify({ 
+        success: true,
+        message: "Email sent successfully" 
+      }), 
+      {
+        status: 200,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      }
+    );
+  } catch (error: any) {
+    console.error("Error in send-contact-email function:", error);
+    return new Response(
+      JSON.stringify({ 
+        success: false,
+        error: error.message || "Failed to send email"
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      }
+    );
+  }
+};
+
+serve(handler);
