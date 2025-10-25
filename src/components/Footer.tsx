@@ -1,4 +1,5 @@
 import { Mail, Phone, MapPin } from "lucide-react";
+import logo from "@/assets/logo-new.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -11,8 +12,12 @@ const Footer = () => {
             {/* Company Info */}
             <div>
               <div className="flex items-center space-x-3 mb-6">
-                <div className="w-12 h-12 bg-accent rounded-lg flex items-center justify-center font-bold text-xl">
-                  IK
+                <div className="w-12 h-12 rounded-lg overflow-hidden">
+                  <img 
+                    src={logo} 
+                    alt="I.K. Frimpong Construction" 
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="flex flex-col">
                   <span className="font-bold text-lg leading-tight">
