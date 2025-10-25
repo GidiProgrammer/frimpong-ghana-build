@@ -73,7 +73,11 @@ const Contact = () => {
     }
   };
 
-  const contactInfo = [
+  const contactInfo: Array<{
+    icon: any;
+    title: string;
+    content: string | React.ReactNode;
+  }> = [
     {
       icon: MapPin,
       title: "Address",
@@ -82,12 +86,28 @@ const Contact = () => {
     {
       icon: Phone,
       title: "Phone",
-      content: "0244539635 / 0208890901",
+      content: (
+        <div className="space-y-1">
+          <a href="tel:+233244539635" className="block hover:text-accent transition-colors">
+            0244539635
+          </a>
+          <a href="tel:+233208890901" className="block hover:text-accent transition-colors">
+            0208890901
+          </a>
+        </div>
+      ),
     },
     {
       icon: Mail,
       title: "Email",
-      content: "ikfrimpong123@yahoo.com",
+      content: (
+        <a 
+          href="mailto:ikfrimpong123@yahoo.com" 
+          className="hover:text-accent transition-colors"
+        >
+          ikfrimpong123@yahoo.com
+        </a>
+      ),
     },
   ];
 
@@ -125,7 +145,7 @@ const Contact = () => {
                             {info.title}
                           </div>
                           <div className="text-muted-foreground">
-                            {info.content}
+                            {typeof info.content === 'string' ? info.content : info.content}
                           </div>
                         </div>
                       </div>
