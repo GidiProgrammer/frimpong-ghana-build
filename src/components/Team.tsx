@@ -1,38 +1,47 @@
 import { User } from "lucide-react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+
+interface TeamMember {
+  id: string;
+  name: string;
+  position: string;
+  qualification: string | null;
+  display_order: number;
+}
 
 const Team = () => {
-  const teamMembers = [
-    {
-      name: "Mr. I.K. Frimpong",
-      position: "Managing Director",
-      qualification: "B.Sc. Construction Management",
-    },
-    {
-      name: "Mr. Isaac Appiah",
-      position: "Assistant Director",
-      qualification: "B.Sc. Civil Engineering",
-    },
-    {
-      name: "Christian Telfer",
-      position: "Quantity Surveyor",
-      qualification: "B.Sc. Quantity Surveying",
-    },
-    {
-      name: "Steven Nkrumah",
-      position: "Accountant",
-      qualification: "ACCA Certified",
-    },
-    {
-      name: "Addie Sarpong",
-      position: "Civil Engineer",
-      qualification: "B.Eng. Civil Engineering",
-    },
-    {
-      name: "Eric Owusu",
-      position: "Site Supervisor",
-      qualification: "HND Construction Technology",
-    },
-  ];
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const fetchTeamMembers = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('team_members')
+          .select('*')
+          .eq('active', true)
+          .order('display_order', { ascending: true });
+
+        if (error) throw error;
+        
+        setTeamMembers(data || []);
+      } catch (error: any) {
+        console.error('Error fetching team members:', error);
+        toast({
+          title: "Error",
+          description: "Failed to load team members",
+          variant: "destructive",
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchTeamMembers();
+  }, [toast]);
 
   return (
     <section id="team" className="bg-background">
@@ -50,25 +59,46 @@ const Team = () => {
 
           {/* Team Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {teamMembers.map((member, index) => (
-              <div
-                key={index}
-                className="bg-card p-8 rounded-xl shadow-soft hover:shadow-construction transition-all duration-300 hover:-translate-y-2 text-center group"
-              >
-                <div className="w-24 h-24 bg-construction-teal-light rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
-                  <User className="h-12 w-12 text-primary group-hover:text-white transition-colors" />
+            {isLoading ? (
+              // Loading skeleton
+              Array.from({ length: 6 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="bg-card p-8 rounded-xl shadow-soft animate-pulse"
+                >
+                  <div className="w-24 h-24 bg-muted rounded-full mx-auto mb-6" />
+                  <div className="h-6 bg-muted rounded w-3/4 mx-auto mb-2" />
+                  <div className="h-4 bg-muted rounded w-1/2 mx-auto mb-3" />
+                  <div className="h-4 bg-muted rounded w-2/3 mx-auto" />
                 </div>
-                <h3 className="text-xl font-bold text-primary mb-2 group-hover:text-accent transition-colors">
-                  {member.name}
-                </h3>
-                <p className="text-accent font-semibold mb-3">
-                  {member.position}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {member.qualification}
-                </p>
+              ))
+            ) : teamMembers.length > 0 ? (
+              teamMembers.map((member) => (
+                <div
+                  key={member.id}
+                  className="bg-card p-8 rounded-xl shadow-soft hover:shadow-construction transition-all duration-300 hover:-translate-y-2 text-center group"
+                >
+                  <div className="w-24 h-24 bg-construction-teal-light rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+                    <User className="h-12 w-12 text-primary group-hover:text-white transition-colors" />
+                  </div>
+                  <h3 className="text-xl font-bold text-primary mb-2 group-hover:text-accent transition-colors">
+                    {member.name}
+                  </h3>
+                  <p className="text-accent font-semibold mb-3">
+                    {member.position}
+                  </p>
+                  {member.qualification && (
+                    <p className="text-sm text-muted-foreground">
+                      {member.qualification}
+                    </p>
+                  )}
+                </div>
+              ))
+            ) : (
+              <div className="col-span-full text-center py-12">
+                <p className="text-muted-foreground">No team members found</p>
               </div>
-            ))}
+            )}
           </div>
 
           {/* Safety & Partnerships */}
