@@ -9,6 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion } from "framer-motion";
 import AnimatedSection from "./AnimatedSection";
+import { useCompanyInfo } from "@/hooks/useCompanyInfo";
 import {
   Form,
   FormControl,
@@ -42,6 +43,7 @@ type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 const Contact = () => {
   const { toast } = useToast();
+  const { getValue } = useCompanyInfo();
   
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -85,6 +87,11 @@ const Contact = () => {
     }
   };
 
+  const address = getValue('address', 'P.O. Box 7108, Accra – North, Ghana');
+  const phonePrimary = getValue('phone_primary', '0244539635');
+  const phoneSecondary = getValue('phone_secondary', '0208890901');
+  const email = getValue('email', 'ikfrimpong123@yahoo.com');
+
   const contactInfo: Array<{
     icon: any;
     title: string;
@@ -93,18 +100,18 @@ const Contact = () => {
     {
       icon: MapPin,
       title: "Address",
-      content: "P.O. Box 7108, Accra – North, Ghana",
+      content: address,
     },
     {
       icon: Phone,
       title: "Phone",
       content: (
         <div className="space-y-1">
-          <a href="tel:+233244539635" className="block hover:text-accent transition-colors">
-            0244539635
+          <a href={`tel:+233${phonePrimary.replace(/^0/, '')}`} className="block hover:text-accent transition-colors">
+            {phonePrimary}
           </a>
-          <a href="tel:+233208890901" className="block hover:text-accent transition-colors">
-            0208890901
+          <a href={`tel:+233${phoneSecondary.replace(/^0/, '')}`} className="block hover:text-accent transition-colors">
+            {phoneSecondary}
           </a>
         </div>
       ),
@@ -114,10 +121,10 @@ const Contact = () => {
       title: "Email",
       content: (
         <a 
-          href="mailto:ikfrimpong123@yahoo.com" 
+          href={`mailto:${email}`}
           className="hover:text-accent transition-colors"
         >
-          ikfrimpong123@yahoo.com
+          {email}
         </a>
       ),
     },

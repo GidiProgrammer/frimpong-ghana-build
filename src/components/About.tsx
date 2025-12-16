@@ -1,14 +1,24 @@
 import { Building2, Users, Trophy, Shield } from "lucide-react";
 import { motion } from "framer-motion";
 import AnimatedSection from "./AnimatedSection";
+import { useCompanyInfo } from "@/hooks/useCompanyInfo";
 
 const About = () => {
+  const { getValue, loading } = useCompanyInfo();
+
   const stats = [
     { icon: Building2, label: "Projects", value: "100+" },
     { icon: Users, label: "Team Members", value: "50+" },
     { icon: Trophy, label: "Awards", value: "15+" },
     { icon: Shield, label: "Safety Record", value: "100%" },
   ];
+
+  const companyName = getValue('company_name', 'I.K. Frimpong Construction Company Limited');
+  const establishedYear = getValue('established_year', '2005');
+  const aboutIntro = getValue('about_intro', `Founded in ${establishedYear}, ${companyName} has grown to become one of Ghana's most trusted names in construction and project management.`);
+  const aboutDescription = getValue('about_description', 'With a commitment to excellence and integrity, we have successfully delivered numerous residential, commercial, and infrastructure projects across Ghana.');
+  const mission = getValue('mission', 'To deliver high-quality, cost-effective, and sustainable construction services that exceed client expectations.');
+  const vision = getValue('vision', 'To be a leading force in Ghana\'s construction industry recognized for quality, trust, and innovation.');
 
   return (
     <section id="about" className="bg-secondary">
@@ -25,21 +35,8 @@ const About = () => {
                 lasting relationships.
               </h3>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
-                <p>
-                  Founded in 2005, <strong>I.K. Frimpong Construction Company Limited</strong> has
-                  grown to become one of Ghana's most trusted names in
-                  construction and project management. We are a proudly
-                  Ghanaian-owned firm committed to delivering exceptional
-                  quality in every project we undertake.
-                </p>
-                <p>
-                  Our journey began with a simple mission: to provide
-                  construction services that exceed expectations while
-                  maintaining the highest standards of integrity and
-                  professionalism. Today, we continue to honor that commitment
-                  through every building we construct and every client
-                  relationship we nurture.
-                </p>
+                <p>{aboutIntro}</p>
+                <p>{aboutDescription}</p>
                 <p>
                   With over two decades of experience, we specialize in
                   residential construction, commercial buildings, project
@@ -81,12 +78,12 @@ const About = () => {
             {[
               {
                 title: "Our Vision",
-                content: "To be a leading force in Ghana's construction industry recognized for quality, trust, and innovation.",
+                content: vision,
                 isAccent: false,
               },
               {
                 title: "Our Mission",
-                content: "To deliver high-quality, cost-effective, and sustainable construction services that exceed client expectations.",
+                content: mission,
                 isAccent: false,
               },
               {

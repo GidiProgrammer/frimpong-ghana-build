@@ -1,8 +1,18 @@
 import { Mail, Phone, MapPin } from "lucide-react";
 import logo from "@/assets/logo-new.png";
+import { useCompanyInfo } from "@/hooks/useCompanyInfo";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { getValue } = useCompanyInfo();
+
+  const companyName = getValue('company_name', 'I.K. Frimpong Construction Company Limited');
+  const tagline = getValue('tagline', 'Building with Integrity and Excellence');
+  const establishedYear = getValue('established_year', '2005');
+  const address = getValue('address', 'P.O. Box 7108, Accra – North, Ghana');
+  const phonePrimary = getValue('phone_primary', '0244539635');
+  const phoneSecondary = getValue('phone_secondary', '0208890901');
+  const email = getValue('email', 'ikfrimpong123@yahoo.com');
 
   return (
     <footer className="bg-slate-900 dark:bg-slate-950 text-white">
@@ -29,7 +39,7 @@ const Footer = () => {
                 </div>
               </div>
               <p className="text-gray-300 dark:text-gray-400 text-sm leading-relaxed mb-4">
-                Building with Integrity and Excellence since 2005.
+                {tagline} since {establishedYear}.
               </p>
               <p className="text-gray-400 dark:text-gray-500 text-sm">
                 Your trusted partner for construction and project management in Ghana.
@@ -66,27 +76,27 @@ const Footer = () => {
                 <li className="flex items-start space-x-3">
                   <MapPin className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
                   <span className="text-gray-300 dark:text-gray-400 text-sm">
-                    P.O. Box 7108, Accra – North, Ghana
+                    {address}
                   </span>
                 </li>
                 <li className="flex items-start space-x-3">
                   <Phone className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
                   <div className="text-gray-300 dark:text-gray-400 text-sm space-y-1">
-                    <a href="tel:+233244539635" className="block hover:text-accent transition-colors">
-                      0244539635
+                    <a href={`tel:+233${phonePrimary.replace(/^0/, '')}`} className="block hover:text-accent transition-colors">
+                      {phonePrimary}
                     </a>
-                    <a href="tel:+233208890901" className="block hover:text-accent transition-colors">
-                      0208890901
+                    <a href={`tel:+233${phoneSecondary.replace(/^0/, '')}`} className="block hover:text-accent transition-colors">
+                      {phoneSecondary}
                     </a>
                   </div>
                 </li>
                 <li className="flex items-start space-x-3">
                   <Mail className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
                   <a
-                    href="mailto:ikfrimpong123@yahoo.com"
+                    href={`mailto:${email}`}
                     className="text-gray-300 dark:text-gray-400 hover:text-accent transition-colors text-sm"
                   >
-                    ikfrimpong123@yahoo.com
+                    {email}
                   </a>
                 </li>
               </ul>
