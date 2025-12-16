@@ -7,6 +7,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { motion } from "framer-motion";
+import AnimatedSection from "./AnimatedSection";
 import {
   Form,
   FormControl,
@@ -126,18 +128,18 @@ const Contact = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16">
+          <AnimatedSection className="text-center mb-16">
             <div className="geometric-accent inline-block mb-4">
               <h2 className="text-primary">Get In Touch</h2>
             </div>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Ready to start your project? Contact us today for a consultation
             </p>
-          </div>
+          </AnimatedSection>
 
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Contact Information */}
-            <div className="space-y-8">
+            <AnimatedSection className="space-y-8">
               <div>
                 <h3 className="text-2xl font-bold text-primary mb-6">
                   Contact Information
@@ -195,10 +197,10 @@ const Contact = () => {
                   title="Office Location"
                 />
               </div>
-            </div>
+            </AnimatedSection>
 
             {/* Contact Form */}
-            <div className="bg-card p-8 rounded-xl shadow-soft">
+            <AnimatedSection className="bg-card p-8 rounded-xl shadow-soft" delay={0.2}>
               <h3 className="text-2xl font-bold text-primary mb-6">
                 Send Us a Message
               </h3>
@@ -284,7 +286,7 @@ const Contact = () => {
                   </Button>
                 </form>
               </Form>
-            </div>
+            </AnimatedSection>
           </div>
         </div>
       </div>
