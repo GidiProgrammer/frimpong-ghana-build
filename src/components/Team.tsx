@@ -2,6 +2,8 @@ import { User } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { motion } from "framer-motion";
+import AnimatedSection from "./AnimatedSection";
 
 interface TeamMember {
   id: string;
@@ -48,14 +50,14 @@ const Team = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16">
+          <AnimatedSection className="text-center mb-16">
             <div className="geometric-accent inline-block mb-4">
               <h2 className="text-primary">Our Team</h2>
             </div>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Meet the experienced professionals behind our success
             </p>
-          </div>
+          </AnimatedSection>
 
           {/* Team Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -73,14 +75,22 @@ const Team = () => {
                 </div>
               ))
             ) : teamMembers.length > 0 ? (
-              teamMembers.map((member) => (
-                <div
+              teamMembers.map((member, index) => (
+                <motion.div
                   key={member.id}
-                  className="bg-card p-8 rounded-xl shadow-soft hover:shadow-construction transition-all duration-300 hover:-translate-y-2 text-center group"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -8 }}
+                  className="bg-card p-8 rounded-xl shadow-soft hover:shadow-construction transition-shadow duration-300 text-center group"
                 >
-                  <div className="w-24 h-24 bg-construction-teal-light rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+                  <motion.div 
+                    className="w-24 h-24 bg-construction-teal-light rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary transition-colors duration-300"
+                    whileHover={{ scale: 1.1 }}
+                  >
                     <User className="h-12 w-12 text-primary group-hover:text-white transition-colors" />
-                  </div>
+                  </motion.div>
                   <h3 className="text-xl font-bold text-primary mb-2 group-hover:text-accent transition-colors">
                     {member.name}
                   </h3>
@@ -92,7 +102,7 @@ const Team = () => {
                       {member.qualification}
                     </p>
                   )}
-                </div>
+                </motion.div>
               ))
             ) : (
               <div className="col-span-full text-center py-12">
@@ -103,7 +113,14 @@ const Team = () => {
 
           {/* Safety & Partnerships */}
           <div className="mt-20 grid md:grid-cols-2 gap-8">
-            <div className="bg-primary text-white p-10 rounded-xl shadow-construction">
+            <motion.div 
+              className="bg-primary text-white p-10 rounded-xl shadow-construction"
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5 }}
+              whileHover={{ y: -4 }}
+            >
               <h3 className="text-2xl font-bold mb-4">
                 Health & Safety First
               </h3>
@@ -114,9 +131,16 @@ const Team = () => {
                 implement comprehensive safety protocols and provide ongoing
                 training to maintain our perfect safety record.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="bg-secondary p-10 rounded-xl shadow-soft">
+            <motion.div 
+              className="bg-secondary p-10 rounded-xl shadow-soft"
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5 }}
+              whileHover={{ y: -4 }}
+            >
               <h3 className="text-2xl font-bold text-primary mb-4">
                 Strategic Partnerships
               </h3>
@@ -127,7 +151,7 @@ const Team = () => {
                 us to take on larger projects and bring diverse expertise to
                 every job.
               </p>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

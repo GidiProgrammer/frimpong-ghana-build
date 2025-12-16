@@ -1,4 +1,6 @@
 import { Building2, Users, Trophy, Shield } from "lucide-react";
+import { motion } from "framer-motion";
+import AnimatedSection from "./AnimatedSection";
 
 const About = () => {
   const stats = [
@@ -14,7 +16,7 @@ const About = () => {
         <div className="max-w-6xl mx-auto">
           {/* About Content */}
           <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-            <div className="space-y-6">
+            <AnimatedSection className="space-y-6">
               <div className="geometric-accent">
                 <h2 className="text-primary mb-4">About Us</h2>
               </div>
@@ -46,15 +48,20 @@ const About = () => {
                   clients who demand excellence.
                 </p>
               </div>
-            </div>
+            </AnimatedSection>
 
             <div className="grid grid-cols-2 gap-4">
               {stats.map((stat, index) => {
                 const Icon = stat.icon;
                 return (
-                  <div
+                  <motion.div
                     key={index}
-                    className="bg-card p-6 rounded-xl shadow-soft hover:shadow-construction transition-all duration-300 hover:-translate-y-1"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.4, delay: index * 0.1 }}
+                    whileHover={{ y: -4, scale: 1.02 }}
+                    className="bg-card p-6 rounded-xl shadow-soft hover:shadow-construction transition-shadow duration-300"
                   >
                     <Icon className="h-10 w-10 text-primary mb-3" />
                     <div className="text-3xl font-bold text-primary mb-1">
@@ -63,7 +70,7 @@ const About = () => {
                     <div className="text-sm text-muted-foreground">
                       {stat.label}
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
@@ -71,43 +78,54 @@ const About = () => {
 
           {/* Vision, Mission & Values */}
           <div className="grid md:grid-cols-3 gap-8">
-            {/* Vision */}
-            <div className="bg-card p-8 rounded-xl shadow-soft">
-              <div className="w-12 h-1 bg-gradient-gold mb-4" />
-              <h3 className="text-xl font-bold text-primary mb-4">
-                Our Vision
-              </h3>
-              <p className="text-muted-foreground">
-                To be a leading force in Ghana's construction industry
-                recognized for quality, trust, and innovation.
-              </p>
-            </div>
-
-            {/* Mission */}
-            <div className="bg-card p-8 rounded-xl shadow-soft">
-              <div className="w-12 h-1 bg-gradient-gold mb-4" />
-              <h3 className="text-xl font-bold text-primary mb-4">
-                Our Mission
-              </h3>
-              <p className="text-muted-foreground">
-                To deliver high-quality, cost-effective, and sustainable
-                construction services that exceed client expectations.
-              </p>
-            </div>
-
-            {/* Core Values */}
-            <div className="bg-gradient-hero text-white p-8 rounded-xl shadow-construction">
-              <div className="w-12 h-1 bg-accent mb-4" />
-              <h3 className="text-xl font-bold mb-4">Core Values</h3>
-              <ul className="space-y-2 text-sm">
-                <li>• Integrity</li>
-                <li>• Quality Excellence</li>
-                <li>• Customer Commitment</li>
-                <li>• Innovation</li>
-                <li>• Teamwork</li>
-                <li>• Safety First</li>
-              </ul>
-            </div>
+            {[
+              {
+                title: "Our Vision",
+                content: "To be a leading force in Ghana's construction industry recognized for quality, trust, and innovation.",
+                isAccent: false,
+              },
+              {
+                title: "Our Mission",
+                content: "To deliver high-quality, cost-effective, and sustainable construction services that exceed client expectations.",
+                isAccent: false,
+              },
+              {
+                title: "Core Values",
+                content: null,
+                isAccent: true,
+                values: ["Integrity", "Quality Excellence", "Customer Commitment", "Innovation", "Teamwork", "Safety First"],
+              },
+            ].map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -4 }}
+                className={`p-8 rounded-xl ${
+                  item.isAccent
+                    ? "bg-gradient-hero text-white shadow-construction"
+                    : "bg-card shadow-soft"
+                }`}
+              >
+                <div className={`w-12 h-1 ${item.isAccent ? "bg-accent" : "bg-gradient-gold"} mb-4`} />
+                <h3 className={`text-xl font-bold mb-4 ${item.isAccent ? "" : "text-primary"}`}>
+                  {item.title}
+                </h3>
+                {item.content ? (
+                  <p className={item.isAccent ? "" : "text-muted-foreground"}>
+                    {item.content}
+                  </p>
+                ) : (
+                  <ul className="space-y-2 text-sm">
+                    {item.values?.map((value) => (
+                      <li key={value}>• {value}</li>
+                    ))}
+                  </ul>
+                )}
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

@@ -1,6 +1,9 @@
-import { MapPin } from "lucide-react";
+import { MapPin, ArrowRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import AnimatedSection from "./AnimatedSection";
 
 const Projects = () => {
   const { data: projects, isLoading } = useQuery({
@@ -22,14 +25,14 @@ const Projects = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16">
+          <AnimatedSection className="text-center mb-16">
             <div className="geometric-accent inline-block mb-4">
               <h2 className="text-primary">Featured Projects</h2>
             </div>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               A showcase of our commitment to excellence and attention to detail
             </p>
-          </div>
+          </AnimatedSection>
 
           {/* Projects Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -42,16 +45,23 @@ const Projects = () => {
                 <p className="text-muted-foreground">No featured projects available yet.</p>
               </div>
             ) : (
-              projects.map((project) => (
-                <div
+              projects.map((project, index) => (
+                <motion.div
                   key={project.id}
-                  className="group bg-card rounded-xl overflow-hidden shadow-soft hover:shadow-construction transition-all duration-300 hover:-translate-y-2"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -8 }}
+                  className="group bg-card rounded-xl overflow-hidden shadow-soft hover:shadow-construction transition-shadow duration-300"
                 >
                   <div className="relative h-56 overflow-hidden">
-                    <img
+                    <motion.img
                       src={project.image_url || "/placeholder.svg"}
                       alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-full object-cover"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.5 }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
                     <div className="absolute bottom-4 left-4 right-4">
@@ -74,28 +84,24 @@ const Projects = () => {
                       {project.description}
                     </p>
                   </div>
-                </div>
+                </motion.div>
               ))
             )}
           </div>
 
           {/* Additional Info */}
-          <div className="mt-16 text-center">
+          <AnimatedSection className="mt-16 text-center" delay={0.3}>
             <p className="text-muted-foreground mb-4">
               These are just a few examples of our completed projects.
             </p>
-            <button
-              onClick={() =>
-                document
-                  .querySelector("#contact")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="text-primary font-semibold hover:text-accent transition-colors inline-flex items-center"
+            <Link
+              to="/projects"
+              className="inline-flex items-center text-primary font-semibold hover:text-accent transition-colors group"
             >
-              Contact us to see our full portfolio
-              <span className="ml-2">→</span>
-            </button>
-          </div>
+              View All Projects
+              <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </AnimatedSection>
         </div>
       </div>
     </section>
