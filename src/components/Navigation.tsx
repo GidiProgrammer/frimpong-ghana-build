@@ -1,13 +1,16 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Moon, Sun } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Menu, X, Moon, Sun, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
+import { useAuth } from "@/hooks/useAuth";
 import logo from "@/assets/logo-new.png";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
+  const { isAdmin } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -92,6 +95,13 @@ const Navigation = () => {
             >
               Request Quote
             </Button>
+            {isAdmin && (
+              <Link to="/admin">
+                <Button variant="outline" size="icon" title="Admin Dashboard">
+                  <Settings className="h-4 w-4" />
+                </Button>
+              </Link>
+            )}
             <Button
               variant="ghost"
               size="icon"
@@ -140,13 +150,21 @@ const Navigation = () => {
                 {link.name}
               </button>
             ))}
-            <div className="px-4 pt-2">
+            <div className="px-4 pt-2 space-y-2">
               <Button
                 onClick={() => scrollToSection("#contact")}
                 className="w-full bg-gradient-gold hover:opacity-90"
               >
                 Request Quote
               </Button>
+              {isAdmin && (
+                <Link to="/admin" className="block">
+                  <Button variant="outline" className="w-full">
+                    <Settings className="mr-2 h-4 w-4" />
+                    Admin Dashboard
+                  </Button>
+                </Link>
+              )}
             </div>
           </div>
         )}
