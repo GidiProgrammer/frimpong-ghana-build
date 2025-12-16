@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { LogOut, Home } from 'lucide-react';
 import ProjectsAdmin from '@/components/admin/ProjectsAdmin';
 import TeamAdmin from '@/components/admin/TeamAdmin';
+import CompanyInfoAdmin from '@/components/admin/CompanyInfoAdmin';
 import logo from '@/assets/logo-new.png';
 
 const AdminPage = () => {
@@ -85,11 +86,16 @@ const AdminPage = () => {
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
-        <Tabs defaultValue="projects" className="space-y-6">
-          <TabsList className="grid w-full max-w-md grid-cols-2">
+        <Tabs defaultValue="company" className="space-y-6">
+          <TabsList className="grid w-full max-w-lg grid-cols-3">
+            <TabsTrigger value="company">Company Info</TabsTrigger>
             <TabsTrigger value="projects">Projects</TabsTrigger>
             <TabsTrigger value="team">Team Members</TabsTrigger>
           </TabsList>
+          
+          <TabsContent value="company">
+            <CompanyInfoAdmin />
+          </TabsContent>
           
           <TabsContent value="projects">
             <ProjectsAdmin />
