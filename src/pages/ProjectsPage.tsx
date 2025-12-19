@@ -127,43 +127,50 @@ const ProjectsPage = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.3, delay: index * 0.05 }}
-                    className="group bg-card rounded-xl overflow-hidden shadow-soft hover:shadow-construction transition-all duration-300"
                   >
-                    <div className="relative h-56 overflow-hidden">
-                      <motion.img
-                        src={project.image_url || "/placeholder.svg"}
-                        alt={project.title}
-                        className="w-full h-full object-cover"
-                        whileHover={{ scale: 1.1 }}
-                        transition={{ duration: 0.5 }}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-                      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                        <div className="flex items-center text-white text-sm">
-                          <MapPin className="h-4 w-4 mr-1" />
-                          {project.location}
-                        </div>
-                        {project.completion_date && (
+                    <Link
+                      to={`/projects/${project.id}`}
+                      className="group block bg-card rounded-xl overflow-hidden shadow-soft hover:shadow-construction transition-all duration-300 cursor-pointer"
+                    >
+                      <div className="relative h-56 overflow-hidden">
+                        <motion.img
+                          src={project.image_url || "/placeholder.svg"}
+                          alt={project.title}
+                          className="w-full h-full object-cover"
+                          whileHover={{ scale: 1.1 }}
+                          transition={{ duration: 0.5 }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                        <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
                           <div className="flex items-center text-white text-sm">
-                            <Calendar className="h-4 w-4 mr-1" />
-                            {new Date(project.completion_date).getFullYear()}
+                            <MapPin className="h-4 w-4 mr-1" />
+                            {project.location}
                           </div>
-                        )}
+                          {project.completion_date && (
+                            <div className="flex items-center text-white text-sm">
+                              <Calendar className="h-4 w-4 mr-1" />
+                              {new Date(project.completion_date).getFullYear()}
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                    <div className="p-6">
-                      <h3 className="text-xl font-bold text-primary mb-2 group-hover:text-accent transition-colors">
-                        {project.title}
-                      </h3>
-                      {project.category && (
-                        <span className="inline-block px-3 py-1 bg-secondary text-xs font-medium text-muted-foreground rounded-full mb-3">
-                          {project.category}
+                      <div className="p-6">
+                        <h3 className="text-xl font-bold text-primary mb-2 group-hover:text-accent transition-colors">
+                          {project.title}
+                        </h3>
+                        {project.category && (
+                          <span className="inline-block px-3 py-1 bg-secondary text-xs font-medium text-muted-foreground rounded-full mb-3">
+                            {project.category}
+                          </span>
+                        )}
+                        <p className="text-muted-foreground text-sm leading-relaxed line-clamp-2">
+                          {project.description}
+                        </p>
+                        <span className="inline-flex items-center text-accent text-sm font-medium mt-4 group-hover:underline">
+                          View Details →
                         </span>
-                      )}
-                      <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
-                        {project.description}
-                      </p>
-                    </div>
+                      </div>
+                    </Link>
                   </motion.div>
                 ))}
               </AnimatePresence>
