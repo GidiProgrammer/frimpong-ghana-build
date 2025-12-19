@@ -89,96 +89,116 @@ const ProjectDetailPage = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      {/* Hero Image Section */}
-      <section className="pt-24 relative">
+      {/* Back Button */}
+      <div className="fixed top-24 left-4 md:left-8 z-20">
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => navigate("/projects")}
+          className="backdrop-blur-md bg-background/90 hover:bg-background shadow-lg border border-border/50"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          All Projects
+        </Button>
+      </div>
+
+      {/* Full Image Section */}
+      <section className="pt-20">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
-          className="relative h-[50vh] md:h-[60vh] overflow-hidden"
+          className="w-full bg-muted"
         >
           <img
             src={project.image_url || "/placeholder.svg"}
             alt={project.title}
-            className="w-full h-full object-cover"
+            className="w-full max-h-[80vh] object-contain mx-auto"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-          
-          {/* Back Button */}
-          <div className="absolute top-8 left-4 md:left-8">
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => navigate("/projects")}
-              className="backdrop-blur-sm bg-background/80 hover:bg-background"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              All Projects
-            </Button>
-          </div>
         </motion.div>
       </section>
 
       {/* Project Details */}
-      <section className="py-12 md:py-16 -mt-32 relative z-10">
+      <section className="py-12 md:py-20">
         <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-card rounded-2xl shadow-construction p-8 md:p-12 max-w-4xl"
-          >
-            {/* Category Badge */}
-            {project.category && (
-              <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary text-sm font-medium rounded-full mb-4">
-                {project.category}
-              </span>
-            )}
-
-            {/* Title */}
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-6">
-              {project.title}
-            </h1>
-
-            {/* Meta Info */}
-            <div className="flex flex-wrap gap-6 mb-8 pb-8 border-b border-border">
-              {project.location && (
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <MapPin className="h-5 w-5 text-accent" />
-                  <span>{project.location}</span>
-                </div>
-              )}
-              {project.completion_date && (
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Calendar className="h-5 w-5 text-accent" />
-                  <span>Completed {new Date(project.completion_date).toLocaleDateString('en-US', { 
-                    month: 'long', 
-                    year: 'numeric' 
-                  })}</span>
-                </div>
-              )}
+          <div className="max-w-4xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              {/* Category Badge */}
               {project.category && (
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Building2 className="h-5 w-5 text-accent" />
-                  <span>{project.category}</span>
-                </div>
+                <span className="inline-block px-4 py-1.5 bg-accent/10 text-accent text-sm font-semibold rounded-full mb-6">
+                  {project.category}
+                </span>
               )}
-            </div>
 
-            {/* Description */}
-            <div className="prose prose-lg max-w-none">
-              <h2 className="text-xl font-semibold text-primary mb-4">About This Project</h2>
-              <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                {project.description || "No description available for this project."}
-              </p>
-            </div>
-          </motion.div>
+              {/* Title */}
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-8 leading-tight">
+                {project.title}
+              </h1>
+
+              {/* Meta Info Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+                {project.location && (
+                  <div className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border/50 shadow-soft">
+                    <div className="p-2.5 bg-accent/10 rounded-lg">
+                      <MapPin className="h-5 w-5 text-accent" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wide">Location</p>
+                      <p className="font-medium text-foreground">{project.location}</p>
+                    </div>
+                  </div>
+                )}
+                {project.completion_date && (
+                  <div className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border/50 shadow-soft">
+                    <div className="p-2.5 bg-accent/10 rounded-lg">
+                      <Calendar className="h-5 w-5 text-accent" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wide">Completed</p>
+                      <p className="font-medium text-foreground">
+                        {new Date(project.completion_date).toLocaleDateString('en-US', { 
+                          month: 'long', 
+                          year: 'numeric' 
+                        })}
+                      </p>
+                    </div>
+                  </div>
+                )}
+                {project.category && (
+                  <div className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border/50 shadow-soft">
+                    <div className="p-2.5 bg-accent/10 rounded-lg">
+                      <Building2 className="h-5 w-5 text-accent" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wide">Category</p>
+                      <p className="font-medium text-foreground">{project.category}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Description */}
+              <div className="bg-card rounded-2xl border border-border/50 p-8 md:p-10 shadow-soft">
+                <h2 className="text-xl font-semibold text-primary mb-5 flex items-center gap-2">
+                  <Clock className="h-5 w-5 text-accent" />
+                  About This Project
+                </h2>
+                <p className="text-muted-foreground leading-relaxed text-lg whitespace-pre-wrap">
+                  {project.description || "No description available for this project."}
+                </p>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Related Projects */}
       {relatedProjects && relatedProjects.length > 0 && (
-        <section className="py-16 bg-secondary">
+        <section className="py-16 bg-secondary/50">
           <div className="container mx-auto px-4">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -200,7 +220,7 @@ const ProjectDetailPage = () => {
                   >
                     <Link
                       to={`/projects/${relatedProject.id}`}
-                      className="group block bg-card rounded-xl overflow-hidden shadow-soft hover:shadow-construction transition-all duration-300"
+                      className="group block bg-card rounded-xl overflow-hidden shadow-soft hover:shadow-construction transition-all duration-300 border border-border/50"
                     >
                       <div className="relative h-48 overflow-hidden">
                         <img
@@ -238,11 +258,12 @@ const ProjectDetailPage = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+            className="max-w-2xl mx-auto"
           >
             <h2 className="text-3xl font-bold text-primary mb-4">
               Interested in a Similar Project?
             </h2>
-            <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
+            <p className="text-muted-foreground mb-8">
               Let's discuss how we can bring your construction vision to life.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
