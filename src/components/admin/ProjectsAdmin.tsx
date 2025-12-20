@@ -8,10 +8,17 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
-import { Plus, Edit, Trash2, Upload, X } from 'lucide-react';
+import { Plus, Edit, Trash2, Upload, X, Images } from 'lucide-react';
 import type { Tables } from '@/integrations/supabase/types';
+import ProjectImagesManager from './ProjectImagesManager';
 
 type Project = Tables<'projects'>;
+type ProjectImage = {
+  id: string;
+  image_url: string;
+  caption: string | null;
+  display_order: number;
+};
 
 const ProjectsAdmin = () => {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -20,6 +27,7 @@ const ProjectsAdmin = () => {
   const [editingProject, setEditingProject] = useState<Project | null>(null);
   const [uploading, setUploading] = useState(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [projectImages, setProjectImages] = useState<ProjectImage[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
@@ -63,6 +71,19 @@ const ProjectsAdmin = () => {
     });
     setEditingProject(null);
     setImagePreview(null);
+    setProjectImages([]);
+  };
+
+  const fetchProjectImages = async (projectId: string) => {
+    const { data, error } = await supabase
+      .from('project_images')
+      .select('*')
+      .eq('project_id', projectId)
+      .order('display_order');
+
+    if (!error && data) {
+      setProjectImages(data);
+    }
   };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -128,6 +149,7 @@ const ProjectsAdmin = () => {
       featured: project.featured || false
     });
     setImagePreview(project.image_url || null);
+    fetchProjectImages(project.id);
     setIsDialogOpen(true);
   };
 
@@ -301,6 +323,18 @@ const ProjectsAdmin = () => {
                   </div>
                 </div>
               </div>
+              
+              {/* Gallery Images Manager - only show when editing */}
+              {editingProject && (
+                <div className="pt-4 border-t">
+                  <ProjectImagesManager
+                    projectId={editingProject.id}
+                    images={projectImages}
+                    onImagesChange={() => fetchProjectImages(editingProject.id)}
+                  />
+                </div>
+              )}
+
               <div className="flex items-center gap-2">
                 <Switch
                   id="featured"
