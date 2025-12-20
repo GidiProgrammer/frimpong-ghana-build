@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "https://esm.sh/resend@4.0.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
@@ -23,10 +24,23 @@ const handler = async (req: Request): Promise<Response> => {
   try {
     const { name, email, phone, message }: ContactEmailRequest = await req.json();
 
+    // Fetch the admin email from company_info table
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    const { data: emailData } = await supabase
+      .from("company_info")
+      .select("value")
+      .eq("key", "email")
+      .single();
+
+    const adminEmail = emailData?.value || "ikfrimpong123@yahoo.com";
+
     // Send email to the company
     const emailResponse = await resend.emails.send({
       from: "IKF Construction <onboarding@resend.dev>",
-      to: ["ikfrimpong123@yahoo.com"],
+      to: [adminEmail],
       replyTo: email,
       subject: `New Contact Form Submission from ${name}`,
       html: `
