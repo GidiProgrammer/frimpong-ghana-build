@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import ProjectImageGallery from "@/components/ProjectImageGallery";
 
 const ProjectDetailPage = () => {
   const { id } = useParams<{ id: string }>();
@@ -19,6 +20,21 @@ const ProjectDetailPage = () => {
         .select("*")
         .eq("id", id)
         .single();
+
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!id,
+  });
+
+  const { data: galleryImages = [] } = useQuery({
+    queryKey: ["project-images", id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("project_images")
+        .select("*")
+        .eq("project_id", id)
+        .order("display_order");
 
       if (error) throw error;
       return data;
@@ -102,20 +118,13 @@ const ProjectDetailPage = () => {
         </Button>
       </div>
 
-      {/* Full Image Section */}
+      {/* Image Gallery Section */}
       <section className="pt-20">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          className="w-full bg-muted"
-        >
-          <img
-            src={project.image_url || "/placeholder.svg"}
-            alt={project.title}
-            className="w-full max-h-[80vh] object-contain mx-auto"
-          />
-        </motion.div>
+        <ProjectImageGallery
+          mainImage={project.image_url}
+          galleryImages={galleryImages}
+          projectTitle={project.title}
+        />
       </section>
 
       {/* Project Details */}
