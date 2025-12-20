@@ -27,6 +27,11 @@ const fields: InfoField[] = [
   { key: 'about_description', label: 'About Description', type: 'textarea', category: 'about' },
   { key: 'mission', label: 'Mission Statement', type: 'textarea', category: 'about' },
   { key: 'vision', label: 'Vision Statement', type: 'textarea', category: 'about' },
+  { key: 'email_subject', label: 'Confirmation Email Subject', type: 'input', category: 'email' },
+  { key: 'email_greeting', label: 'Email Greeting (use {name} for client name)', type: 'input', category: 'email' },
+  { key: 'email_body', label: 'Email Body Text', type: 'textarea', category: 'email' },
+  { key: 'email_closing', label: 'Email Closing Text', type: 'textarea', category: 'email' },
+  { key: 'email_signature', label: 'Email Signature (Team Name)', type: 'input', category: 'email' },
 ];
 
 const CompanyInfoAdmin = () => {
@@ -88,6 +93,7 @@ const CompanyInfoAdmin = () => {
     { id: 'general', title: 'General Information' },
     { id: 'contact', title: 'Contact Details' },
     { id: 'about', title: 'About Section' },
+    { id: 'email', title: 'Email Template' },
   ];
 
   return (

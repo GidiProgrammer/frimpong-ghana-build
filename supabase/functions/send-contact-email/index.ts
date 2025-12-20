@@ -24,22 +24,38 @@ const handler = async (req: Request): Promise<Response> => {
   try {
     const { name, email, phone, message }: ContactEmailRequest = await req.json();
 
-    // Fetch the admin email from company_info table
+    // Fetch company info and email settings from database
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    const { data: emailData } = await supabase
+    const { data: companyData } = await supabase
       .from("company_info")
-      .select("value")
-      .eq("key", "email")
-      .single();
+      .select("key, value");
 
-    const adminEmail = emailData?.value || "ikfrimpong123@yahoo.com";
+    // Create a map of company info
+    const info: Record<string, string> = {};
+    companyData?.forEach((item: { key: string; value: string | null }) => {
+      info[item.key] = item.value || "";
+    });
+
+    // Get values with defaults
+    const adminEmail = info.email || "ikfrimpong123@yahoo.com";
+    const companyName = info.company_name || "IKF Construction";
+    const address = info.address || "P.O. Box 7108, Accra – North, Ghana";
+    const phonePrimary = info.phone_primary || "0244539635";
+    const phoneSecondary = info.phone_secondary || "0208890901";
+    
+    // Email template customization
+    const emailSubject = info.email_subject || `Thank you for contacting ${companyName}`;
+    const emailGreeting = (info.email_greeting || "Thank you for your message, {name}!").replace("{name}", name);
+    const emailBody = info.email_body || "We have received your message and will get back to you as soon as possible.";
+    const emailClosing = info.email_closing || "Best regards,";
+    const emailSignature = info.email_signature || `${companyName} Team`;
 
     // Send email to the company
     const emailResponse = await resend.emails.send({
-      from: "IKF Construction <onboarding@resend.dev>",
+      from: `${companyName} <onboarding@resend.dev>`,
       to: [adminEmail],
       replyTo: email,
       subject: `New Contact Form Submission from ${name}`,
@@ -62,23 +78,23 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Send confirmation email to the customer
     await resend.emails.send({
-      from: "IKF Construction <onboarding@resend.dev>",
+      from: `${companyName} <onboarding@resend.dev>`,
       to: [email],
-      subject: "Thank you for contacting IKF Construction",
+      subject: emailSubject,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #2c3e50;">Thank you for your message, ${name}!</h2>
-          <p>We have received your message and will get back to you as soon as possible.</p>
+          <h2 style="color: #2c3e50;">${emailGreeting}</h2>
+          <p>${emailBody}</p>
           <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <p><strong>Your message:</strong></p>
             <p style="white-space: pre-wrap;">${message}</p>
           </div>
-          <p>Best regards,<br><strong>IKF Construction Team</strong></p>
+          <p>${emailClosing}<br><strong>${emailSignature}</strong></p>
           <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 30px 0;">
           <p style="color: #7f8c8d; font-size: 12px;">
-            P.O. Box 7108, Accra – North, Ghana<br>
-            Phone: 0244539635 / 0208890901<br>
-            Email: ikfrimpong123@yahoo.com
+            ${address}<br>
+            Phone: ${phonePrimary} / ${phoneSecondary}<br>
+            Email: ${adminEmail}
           </p>
         </div>
       `,
