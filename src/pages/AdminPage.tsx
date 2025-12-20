@@ -7,6 +7,7 @@ import { LogOut, Home } from 'lucide-react';
 import ProjectsAdmin from '@/components/admin/ProjectsAdmin';
 import TeamAdmin from '@/components/admin/TeamAdmin';
 import CompanyInfoAdmin from '@/components/admin/CompanyInfoAdmin';
+import EmailTemplatePreview from '@/components/admin/EmailTemplatePreview';
 import logo from '@/assets/logo-new.png';
 
 const AdminPage = () => {
@@ -93,8 +94,9 @@ const AdminPage = () => {
             <TabsTrigger value="team">Team Members</TabsTrigger>
           </TabsList>
           
-          <TabsContent value="company">
+          <TabsContent value="company" className="space-y-8">
             <CompanyInfoAdmin />
+            <EmailTemplatePreview />
           </TabsContent>
           
           <TabsContent value="projects">
