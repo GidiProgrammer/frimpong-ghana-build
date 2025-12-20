@@ -5,10 +5,21 @@ import { useCompanyInfo } from '@/hooks/useCompanyInfo';
 const EmailTemplatePreview = () => {
   const { getValue } = useCompanyInfo();
   
+  const companyName = getValue('company_name', 'IKF Construction');
   const address = getValue('address', 'P.O. Box 7108, Accra – North, Ghana');
   const phonePrimary = getValue('phone_primary', '0244539635');
   const phoneSecondary = getValue('phone_secondary', '0208890901');
   const email = getValue('email', 'ikfrimpong123@yahoo.com');
+  
+  // Email template customization
+  const emailSubject = getValue('email_subject', `Thank you for contacting ${companyName}`);
+  const emailGreeting = getValue('email_greeting', 'Thank you for your message, {name}!');
+  const emailBody = getValue('email_body', 'We have received your message and will get back to you as soon as possible.');
+  const emailClosing = getValue('email_closing', 'Best regards,');
+  const emailSignature = getValue('email_signature', `${companyName} Team`);
+
+  // Replace placeholder for preview
+  const displayGreeting = emailGreeting.replace('{name}', '[Client Name]');
 
   return (
     <Card>
@@ -18,7 +29,7 @@ const EmailTemplatePreview = () => {
           Client Confirmation Email Preview
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          This is what clients receive after submitting the contact form
+          This is what clients receive after submitting the contact form. Customize it in the Email Template section above.
         </p>
       </CardHeader>
       <CardContent>
@@ -26,7 +37,7 @@ const EmailTemplatePreview = () => {
           {/* Email Header */}
           <div className="bg-muted px-4 py-2 border-b flex items-center gap-2 text-sm">
             <span className="font-medium">From:</span>
-            <span className="text-muted-foreground">IKF Construction &lt;onboarding@resend.dev&gt;</span>
+            <span className="text-muted-foreground">{companyName} &lt;onboarding@resend.dev&gt;</span>
           </div>
           <div className="bg-muted px-4 py-2 border-b flex items-center gap-2 text-sm">
             <span className="font-medium">To:</span>
@@ -34,16 +45,16 @@ const EmailTemplatePreview = () => {
           </div>
           <div className="bg-muted px-4 py-2 border-b flex items-center gap-2 text-sm">
             <span className="font-medium">Subject:</span>
-            <span className="text-muted-foreground">Thank you for contacting IKF Construction</span>
+            <span className="text-muted-foreground">{emailSubject}</span>
           </div>
           
           {/* Email Body Preview */}
           <div className="p-6" style={{ fontFamily: 'Arial, sans-serif', maxWidth: '600px', margin: '0 auto' }}>
             <h2 style={{ color: '#2c3e50', marginBottom: '16px' }}>
-              Thank you for your message, <span className="text-primary">[Client Name]</span>!
+              {displayGreeting}
             </h2>
             <p style={{ color: '#333', marginBottom: '16px' }}>
-              We have received your message and will get back to you as soon as possible.
+              {emailBody}
             </p>
             
             <div style={{ 
@@ -59,8 +70,8 @@ const EmailTemplatePreview = () => {
             </div>
             
             <p style={{ marginBottom: '24px' }}>
-              Best regards,<br />
-              <strong>IKF Construction Team</strong>
+              {emailClosing}<br />
+              <strong>{emailSignature}</strong>
             </p>
             
             <hr style={{ border: 'none', borderTop: '1px solid #e0e0e0', margin: '30px 0' }} />
