@@ -17,6 +17,7 @@ const EmailTemplatePreview = () => {
   const emailBody = getValue('email_body', 'We have received your message and will get back to you as soon as possible.');
   const emailClosing = getValue('email_closing', 'Best regards,');
   const emailSignature = getValue('email_signature', `${companyName} Team`);
+  const emailLogo = getValue('email_logo', '');
 
   // Replace placeholder for preview
   const displayGreeting = emailGreeting.replace('{name}', '[Client Name]');
@@ -50,6 +51,11 @@ const EmailTemplatePreview = () => {
           
           {/* Email Body Preview */}
           <div className="p-6" style={{ fontFamily: 'Arial, sans-serif', maxWidth: '600px', margin: '0 auto' }}>
+            {emailLogo && (
+              <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+                <img src={emailLogo} alt={companyName} style={{ maxHeight: '60px', width: 'auto' }} />
+              </div>
+            )}
             <h2 style={{ color: '#2c3e50', marginBottom: '16px' }}>
               {displayGreeting}
             </h2>

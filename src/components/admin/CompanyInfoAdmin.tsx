@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Save } from 'lucide-react';
+import { Save, Upload, X, Image as ImageIcon } from 'lucide-react';
 
 interface InfoField {
   key: string;
@@ -38,6 +38,8 @@ const CompanyInfoAdmin = () => {
   const [values, setValues] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -65,6 +67,7 @@ const CompanyInfoAdmin = () => {
     setSaving(true);
     
     try {
+      // Save all text fields
       for (const field of fields) {
         const { error } = await supabase
           .from('company_info')
@@ -76,6 +79,18 @@ const CompanyInfoAdmin = () => {
 
         if (error) throw error;
       }
+
+      // Save logo URL if it exists
+      if (values.email_logo) {
+        const { error } = await supabase
+          .from('company_info')
+          .upsert({ 
+            key: 'email_logo', 
+            value: values.email_logo, 
+            category: 'email' 
+          }, { onConflict: 'key' });
+        if (error) throw error;
+      }
       
       toast({ title: 'Success', description: 'Company information updated successfully' });
     } catch (error: any) {
@@ -83,6 +98,61 @@ const CompanyInfoAdmin = () => {
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      toast({ title: 'Error', description: 'Please upload an image file', variant: 'destructive' });
+      return;
+    }
+
+    setUploadingLogo(true);
+    try {
+      const fileExt = file.name.split('.').pop();
+      const fileName = `email-logo-${Date.now()}.${fileExt}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('project-images')
+        .upload(fileName, file, { upsert: true });
+
+      if (uploadError) throw uploadError;
+
+      const { data: { publicUrl } } = supabase.storage
+        .from('project-images')
+        .getPublicUrl(fileName);
+
+      setValues({ ...values, email_logo: publicUrl });
+      
+      // Save immediately to database
+      await supabase
+        .from('company_info')
+        .upsert({ 
+          key: 'email_logo', 
+          value: publicUrl, 
+          category: 'email' 
+        }, { onConflict: 'key' });
+
+      toast({ title: 'Success', description: 'Logo uploaded successfully' });
+    } catch (error: any) {
+      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+    } finally {
+      setUploadingLogo(false);
+    }
+  };
+
+  const handleRemoveLogo = async () => {
+    setValues({ ...values, email_logo: '' });
+    await supabase
+      .from('company_info')
+      .upsert({ 
+        key: 'email_logo', 
+        value: '', 
+        category: 'email' 
+      }, { onConflict: 'key' });
+    toast({ title: 'Success', description: 'Logo removed' });
   };
 
   if (loading) {
@@ -112,6 +182,55 @@ const CompanyInfoAdmin = () => {
             <CardTitle className="text-lg">{category.title}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
+            {/* Logo upload for email category */}
+            {category.id === 'email' && (
+              <div className="space-y-2">
+                <Label>Email Header Logo</Label>
+                <div className="flex items-center gap-4">
+                  {values.email_logo ? (
+                    <div className="relative">
+                      <img 
+                        src={values.email_logo} 
+                        alt="Email logo" 
+                        className="h-16 w-auto object-contain border rounded p-2 bg-background"
+                      />
+                      <Button
+                        variant="destructive"
+                        size="icon"
+                        className="absolute -top-2 -right-2 h-6 w-6"
+                        onClick={handleRemoveLogo}
+                      >
+                        <X className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="h-16 w-32 border-2 border-dashed rounded flex items-center justify-center text-muted-foreground">
+                      <ImageIcon className="h-6 w-6" />
+                    </div>
+                  )}
+                  <div>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*"
+                      onChange={handleLogoUpload}
+                      className="hidden"
+                    />
+                    <Button
+                      variant="outline"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={uploadingLogo}
+                    >
+                      <Upload className="mr-2 h-4 w-4" />
+                      {uploadingLogo ? 'Uploading...' : 'Upload Logo'}
+                    </Button>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Recommended: 200x60px, PNG or JPG
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
             {fields
               .filter(f => f.category === category.id)
               .map(field => (

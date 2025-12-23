@@ -52,6 +52,7 @@ const handler = async (req: Request): Promise<Response> => {
     const emailBody = info.email_body || "We have received your message and will get back to you as soon as possible.";
     const emailClosing = info.email_closing || "Best regards,";
     const emailSignature = info.email_signature || `${companyName} Team`;
+    const emailLogo = info.email_logo || "";
 
     // Send email to the company
     const emailResponse = await resend.emails.send({
@@ -77,12 +78,17 @@ const handler = async (req: Request): Promise<Response> => {
     console.log("Email sent successfully:", emailResponse);
 
     // Send confirmation email to the customer
+    const logoHtml = emailLogo 
+      ? `<div style="text-align: center; margin-bottom: 20px;"><img src="${emailLogo}" alt="${companyName}" style="max-height: 60px; width: auto;" /></div>` 
+      : "";
+
     await resend.emails.send({
       from: `${companyName} <onboarding@resend.dev>`,
       to: [email],
       subject: emailSubject,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          ${logoHtml}
           <h2 style="color: #2c3e50;">${emailGreeting}</h2>
           <p>${emailBody}</p>
           <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
