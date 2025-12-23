@@ -11,7 +11,14 @@ import { Save, Upload, X, Image as ImageIcon } from 'lucide-react';
 interface InfoField {
   key: string;
   label: string;
-  type: 'input' | 'textarea';
+  type: 'input' | 'textarea' | 'color';
+  category: string;
+}
+
+interface InfoField {
+  key: string;
+  label: string;
+  type: 'input' | 'textarea' | 'color';
   category: string;
 }
 
@@ -32,6 +39,8 @@ const fields: InfoField[] = [
   { key: 'email_body', label: 'Email Body Text', type: 'textarea', category: 'email' },
   { key: 'email_closing', label: 'Email Closing Text', type: 'textarea', category: 'email' },
   { key: 'email_signature', label: 'Email Signature (Team Name)', type: 'input', category: 'email' },
+  { key: 'email_header_color', label: 'Header/Title Color', type: 'color', category: 'email' },
+  { key: 'email_button_color', label: 'Button/Accent Color', type: 'color', category: 'email' },
 ];
 
 const CompanyInfoAdmin = () => {
@@ -243,6 +252,22 @@ const CompanyInfoAdmin = () => {
                       onChange={(e) => setValues({ ...values, [field.key]: e.target.value })}
                       rows={3}
                     />
+                  ) : field.type === 'color' ? (
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="color"
+                        id={field.key}
+                        value={values[field.key] || '#2c3e50'}
+                        onChange={(e) => setValues({ ...values, [field.key]: e.target.value })}
+                        className="h-10 w-16 cursor-pointer rounded border"
+                      />
+                      <Input
+                        value={values[field.key] || '#2c3e50'}
+                        onChange={(e) => setValues({ ...values, [field.key]: e.target.value })}
+                        className="w-32"
+                        placeholder="#2c3e50"
+                      />
+                    </div>
                   ) : (
                     <Input
                       id={field.key}

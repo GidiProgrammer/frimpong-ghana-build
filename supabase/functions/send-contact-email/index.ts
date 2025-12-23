@@ -53,6 +53,8 @@ const handler = async (req: Request): Promise<Response> => {
     const emailClosing = info.email_closing || "Best regards,";
     const emailSignature = info.email_signature || `${companyName} Team`;
     const emailLogo = info.email_logo || "";
+    const headerColor = info.email_header_color || "#2c3e50";
+    const buttonColor = info.email_button_color || "#3498db";
 
     // Send email to the company
     const emailResponse = await resend.emails.send({
@@ -89,13 +91,13 @@ const handler = async (req: Request): Promise<Response> => {
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           ${logoHtml}
-          <h2 style="color: #2c3e50;">${emailGreeting}</h2>
+          <h2 style="color: ${headerColor};">${emailGreeting}</h2>
           <p>${emailBody}</p>
-          <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <p><strong>Your message:</strong></p>
+          <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid ${buttonColor};">
+            <p style="font-weight: bold; color: ${headerColor};">Your message:</p>
             <p style="white-space: pre-wrap;">${message}</p>
           </div>
-          <p>${emailClosing}<br><strong>${emailSignature}</strong></p>
+          <p>${emailClosing}<br><strong style="color: ${headerColor};">${emailSignature}</strong></p>
           <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 30px 0;">
           <p style="color: #7f8c8d; font-size: 12px;">
             ${address}<br>

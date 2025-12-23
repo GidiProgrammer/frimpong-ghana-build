@@ -18,6 +18,8 @@ const EmailTemplatePreview = () => {
   const emailClosing = getValue('email_closing', 'Best regards,');
   const emailSignature = getValue('email_signature', `${companyName} Team`);
   const emailLogo = getValue('email_logo', '');
+  const headerColor = getValue('email_header_color', '#2c3e50');
+  const buttonColor = getValue('email_button_color', '#3498db');
 
   // Replace placeholder for preview
   const displayGreeting = emailGreeting.replace('{name}', '[Client Name]');
@@ -56,7 +58,7 @@ const EmailTemplatePreview = () => {
                 <img src={emailLogo} alt={companyName} style={{ maxHeight: '60px', width: 'auto' }} />
               </div>
             )}
-            <h2 style={{ color: '#2c3e50', marginBottom: '16px' }}>
+            <h2 style={{ color: headerColor, marginBottom: '16px' }}>
               {displayGreeting}
             </h2>
             <p style={{ color: '#333', marginBottom: '16px' }}>
@@ -67,9 +69,10 @@ const EmailTemplatePreview = () => {
               backgroundColor: '#f8f9fa', 
               padding: '20px', 
               borderRadius: '8px', 
-              margin: '20px 0' 
+              margin: '20px 0',
+              borderLeft: `4px solid ${buttonColor}`
             }}>
-              <p style={{ fontWeight: 'bold', marginBottom: '8px' }}>Your message:</p>
+              <p style={{ fontWeight: 'bold', marginBottom: '8px', color: headerColor }}>Your message:</p>
               <p style={{ whiteSpace: 'pre-wrap', color: '#666', fontStyle: 'italic' }}>
                 [Client message will appear here]
               </p>
@@ -77,7 +80,7 @@ const EmailTemplatePreview = () => {
             
             <p style={{ marginBottom: '24px' }}>
               {emailClosing}<br />
-              <strong>{emailSignature}</strong>
+              <strong style={{ color: headerColor }}>{emailSignature}</strong>
             </p>
             
             <hr style={{ border: 'none', borderTop: '1px solid #e0e0e0', margin: '30px 0' }} />
