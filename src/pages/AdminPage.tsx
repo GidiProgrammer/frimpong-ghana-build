@@ -8,6 +8,7 @@ import ProjectsAdmin from '@/components/admin/ProjectsAdmin';
 import TeamAdmin from '@/components/admin/TeamAdmin';
 import CompanyInfoAdmin from '@/components/admin/CompanyInfoAdmin';
 import EmailTemplatePreview from '@/components/admin/EmailTemplatePreview';
+import DataExport from '@/components/admin/DataExport';
 import logo from '@/assets/logo-new.png';
 
 const AdminPage = () => {
@@ -97,6 +98,7 @@ const AdminPage = () => {
           <TabsContent value="company" className="space-y-8">
             <CompanyInfoAdmin />
             <EmailTemplatePreview />
+            <DataExport />
           </TabsContent>
           
           <TabsContent value="projects">
