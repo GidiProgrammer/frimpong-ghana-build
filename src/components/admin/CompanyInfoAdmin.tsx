@@ -30,6 +30,7 @@ const fields: InfoField[] = [
   { key: 'phone_secondary', label: 'Secondary Phone', type: 'input', category: 'contact' },
   { key: 'email', label: 'Email Address', type: 'input', category: 'contact' },
   { key: 'address', label: 'Address', type: 'input', category: 'contact' },
+  { key: 'office_hours', label: 'Office Hours', type: 'input', category: 'contact' },
   { key: 'about_intro', label: 'About Introduction', type: 'textarea', category: 'about' },
   { key: 'about_description', label: 'About Description', type: 'textarea', category: 'about' },
   { key: 'mission', label: 'Mission Statement', type: 'textarea', category: 'about' },
