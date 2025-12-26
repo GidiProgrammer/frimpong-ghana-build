@@ -31,6 +31,10 @@ const fields: InfoField[] = [
   { key: 'email', label: 'Email Address', type: 'input', category: 'contact' },
   { key: 'address', label: 'Address', type: 'input', category: 'contact' },
   { key: 'office_hours', label: 'Office Hours', type: 'input', category: 'contact' },
+  { key: 'social_facebook', label: 'Facebook URL', type: 'input', category: 'social' },
+  { key: 'social_instagram', label: 'Instagram URL', type: 'input', category: 'social' },
+  { key: 'social_linkedin', label: 'LinkedIn URL', type: 'input', category: 'social' },
+  { key: 'social_twitter', label: 'Twitter/X URL', type: 'input', category: 'social' },
   { key: 'about_intro', label: 'About Introduction', type: 'textarea', category: 'about' },
   { key: 'about_description', label: 'About Description', type: 'textarea', category: 'about' },
   { key: 'mission', label: 'Mission Statement', type: 'textarea', category: 'about' },
@@ -172,6 +176,7 @@ const CompanyInfoAdmin = () => {
   const categories = [
     { id: 'general', title: 'General Information' },
     { id: 'contact', title: 'Contact Details' },
+    { id: 'social', title: 'Social Media Links' },
     { id: 'about', title: 'About Section' },
     { id: 'email', title: 'Email Template' },
   ];
