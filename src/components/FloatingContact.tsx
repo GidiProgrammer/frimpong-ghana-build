@@ -18,7 +18,19 @@ const FloatingContact = () => {
 
   const handleWhatsApp = () => {
     const message = encodeURIComponent("Hello, I'm interested in your construction services.");
-    window.open(`https://web.whatsapp.com/send?phone=${formatWhatsApp(phonePrimary)}&text=${message}`, '_blank');
+
+    // Avoid api.whatsapp.com (often blocked). Use wa.me and deep-link into the app on mobile.
+    const waMeUrl = `https://wa.me/${formatWhatsApp(phonePrimary)}?text=${message}`;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      // Try opening the native app; if it fails, wa.me will still work in most browsers.
+      window.location.href = `whatsapp://send?phone=${formatWhatsApp(phonePrimary)}&text=${message}`;
+      setTimeout(() => window.open(waMeUrl, "_blank"), 400);
+      return;
+    }
+
+    window.open(waMeUrl, "_blank");
   };
 
   const handleCall = (phone: string) => {
@@ -43,7 +55,7 @@ const FloatingContact = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.1 }}
               onClick={handleWhatsApp}
-              className="flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-3 rounded-full shadow-lg transition-all hover:scale-105"
+              className="flex items-center gap-3 bg-whatsapp hover:bg-whatsapp/90 text-whatsapp-foreground px-4 py-3 rounded-full shadow-lg transition-all hover:scale-105"
             >
               <MessageCircle className="h-5 w-5" />
               <span className="font-medium text-sm whitespace-nowrap">WhatsApp</span>

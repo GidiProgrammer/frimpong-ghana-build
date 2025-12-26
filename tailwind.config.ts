@@ -53,6 +53,10 @@ export default {
           "teal-light": "hsl(var(--construction-teal-light))",
           "gold-light": "hsl(var(--construction-gold-light))",
         },
+        whatsapp: {
+          DEFAULT: "hsl(var(--whatsapp))",
+          foreground: "hsl(var(--whatsapp-foreground))",
+        },
       },
       backgroundImage: {
         'gradient-hero': 'var(--gradient-hero)',
