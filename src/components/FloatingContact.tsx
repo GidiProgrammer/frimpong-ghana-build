@@ -18,7 +18,7 @@ const FloatingContact = () => {
 
   const handleWhatsApp = () => {
     const message = encodeURIComponent("Hello, I'm interested in your construction services.");
-    window.open(`https://wa.me/${formatWhatsApp(phonePrimary)}?text=${message}`, '_blank');
+    window.open(`https://web.whatsapp.com/send?phone=${formatWhatsApp(phonePrimary)}&text=${message}`, '_blank');
   };
 
   const handleCall = (phone: string) => {
