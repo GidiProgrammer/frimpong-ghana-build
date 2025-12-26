@@ -9,6 +9,7 @@ import TeamAdmin from '@/components/admin/TeamAdmin';
 import CompanyInfoAdmin from '@/components/admin/CompanyInfoAdmin';
 import EmailTemplatePreview from '@/components/admin/EmailTemplatePreview';
 import DataExport from '@/components/admin/DataExport';
+import NewsletterAdmin from '@/components/admin/NewsletterAdmin';
 import logo from '@/assets/logo-new.png';
 
 const AdminPage = () => {
@@ -89,10 +90,11 @@ const AdminPage = () => {
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
         <Tabs defaultValue="company" className="space-y-6">
-          <TabsList className="grid w-full max-w-lg grid-cols-3">
+          <TabsList className="grid w-full max-w-2xl grid-cols-4">
             <TabsTrigger value="company">Company Info</TabsTrigger>
             <TabsTrigger value="projects">Projects</TabsTrigger>
-            <TabsTrigger value="team">Team Members</TabsTrigger>
+            <TabsTrigger value="team">Team</TabsTrigger>
+            <TabsTrigger value="newsletter">Newsletter</TabsTrigger>
           </TabsList>
           
           <TabsContent value="company" className="space-y-8">
@@ -107,6 +109,10 @@ const AdminPage = () => {
           
           <TabsContent value="team">
             <TeamAdmin />
+          </TabsContent>
+
+          <TabsContent value="newsletter">
+            <NewsletterAdmin />
           </TabsContent>
         </Tabs>
       </main>
