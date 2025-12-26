@@ -32,6 +32,10 @@ All colors MUST be HSL.
     --accent: 50 100% 39%;
     --accent-foreground: 0 0% 100%;
 
+    /* Brand */
+    --whatsapp: 142 70% 45%;
+    --whatsapp-foreground: 0 0% 100%;
+
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
@@ -98,6 +102,10 @@ All colors MUST be HSL.
 
     --accent: 50 100% 50%;
     --accent-foreground: 0 0% 10%;
+
+    /* Brand */
+    --whatsapp: 142 70% 45%;
+    --whatsapp-foreground: 0 0% 100%;
 
     --destructive: 0 62.8% 50%;
     --destructive-foreground: 0 0% 100%;
