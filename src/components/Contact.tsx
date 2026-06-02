@@ -135,12 +135,14 @@ const Contact = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <AnimatedSection className="text-center mb-16">
-            <div className="geometric-accent inline-block mb-4">
-              <h2 className="text-primary">Get In Touch</h2>
+          <AnimatedSection className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-border pb-10">
+            <div className="max-w-xl">
+              <span className="eyebrow mb-4">Get in touch</span>
+              <h2 className="text-primary mt-4">Start a conversation.</h2>
             </div>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Ready to start your project? Contact us today for a consultation
+            <p className="text-base text-muted-foreground max-w-md md:text-right">
+              Tell us about your site, your timeline and your ambition. We respond
+              to every enquiry within one business day.
             </p>
           </AnimatedSection>
 

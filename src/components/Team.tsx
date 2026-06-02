@@ -50,12 +50,14 @@ const Team = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <AnimatedSection className="text-center mb-16">
-            <div className="geometric-accent inline-block mb-4">
-              <h2 className="text-primary">Our Team</h2>
+          <AnimatedSection className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-border pb-10">
+            <div className="max-w-xl">
+              <span className="eyebrow mb-4">The People</span>
+              <h2 className="text-primary mt-4">Engineers, project managers, craftspeople.</h2>
             </div>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Meet the experienced professionals behind our success
+            <p className="text-base text-muted-foreground max-w-md md:text-right">
+              A multidisciplinary team led by seasoned professionals with decades
+              of cumulative experience in Ghana&apos;s construction sector.
             </p>
           </AnimatedSection>
 

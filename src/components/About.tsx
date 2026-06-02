@@ -27,11 +27,12 @@ const About = () => {
           {/* About Content */}
           <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
             <AnimatedSection className="space-y-6">
-              <div className="geometric-accent">
-                <h2 className="text-primary mb-4">About Us</h2>
-              </div>
-              <h3 className="text-2xl text-muted-foreground">
-                We build more than structures — we build trust, excellence, and
+              <span className="eyebrow">About the firm</span>
+              <h2 className="text-primary">
+                Two decades of building Ghana, brick by deliberate brick.
+              </h2>
+              <h3 className="text-xl text-muted-foreground font-body font-light leading-relaxed">
+                We build more than structures — we build trust, excellence and
                 lasting relationships.
               </h3>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
