@@ -13,6 +13,11 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        heading: ['Sora', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -61,10 +66,12 @@ export default {
       backgroundImage: {
         'gradient-hero': 'var(--gradient-hero)',
         'gradient-gold': 'var(--gradient-gold)',
+        'gradient-editorial': 'var(--gradient-editorial)',
       },
       boxShadow: {
         'construction': 'var(--shadow-construction)',
         'soft': 'var(--shadow-soft)',
+        'editorial': 'var(--shadow-editorial)',
       },
       transitionTimingFunction: {
         'smooth': 'var(--transition-smooth)',

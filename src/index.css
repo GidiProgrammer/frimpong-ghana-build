@@ -8,28 +8,29 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 180 48% 15%;
+    /* Ocean Deep palette — corporate, trustworthy */
+    --background: 210 40% 99%;
+    --foreground: 215 68% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 180 48% 15%;
+    --card-foreground: 215 68% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 180 48% 15%;
+    --popover-foreground: 215 68% 12%;
 
-    /* Construction teal as primary */
-    --primary: 180 48% 28%;
+    /* Deep navy as primary */
+    --primary: 215 68% 15%;
     --primary-foreground: 0 0% 100%;
 
-    /* Light grey for secondary */
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 180 48% 28%;
+    /* Soft slate for secondary surfaces */
+    --secondary: 210 30% 96%;
+    --secondary-foreground: 215 68% 15%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 180 20% 45%;
+    --muted: 210 25% 95%;
+    --muted-foreground: 215 16% 42%;
 
-    /* Gold accent */
-    --accent: 50 100% 39%;
+    /* Ocean teal accent */
+    --accent: 189 56% 40%;
     --accent-foreground: 0 0% 100%;
 
     /* Brand */
@@ -39,30 +40,32 @@ All colors MUST be HSL.
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 180 20% 90%;
-    --input: 180 20% 90%;
-    --ring: 180 48% 28%;
+    --border: 210 25% 90%;
+    --input: 210 25% 90%;
+    --ring: 189 56% 40%;
+
+    /* Custom corporate theme tokens (Ocean Deep) */
+    --construction-teal: 215 68% 15%;         /* deep navy */
+    --construction-gold: 189 56% 40%;         /* ocean teal accent */
+    --construction-teal-light: 210 30% 94%;   /* light slate */
+    --construction-gold-light: 178 44% 88%;   /* pale aqua */
+    --ocean-mid: 206 62% 27%;
+    --ocean-bright: 178 44% 55%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(215 68% 12%) 0%, hsl(206 62% 22%) 55%, hsl(189 56% 32%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(189 56% 40%) 0%, hsl(178 44% 55%) 100%);
+    --gradient-editorial: linear-gradient(180deg, hsl(210 40% 99%) 0%, hsl(210 30% 96%) 100%);
+
+    /* Shadows */
+    --shadow-construction: 0 20px 50px -20px hsl(215 68% 15% / 0.35);
+    --shadow-soft: 0 1px 2px hsl(215 30% 20% / 0.04), 0 8px 24px -12px hsl(215 30% 20% / 0.08);
+    --shadow-editorial: 0 30px 60px -30px hsl(215 68% 15% / 0.25);
+
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 
     --radius: 0.5rem;
-    
-    /* Custom construction theme tokens */
-    --construction-teal: 180 48% 28%;
-    --construction-gold: 50 100% 39%;
-    --construction-teal-light: 180 40% 85%;
-    --construction-gold-light: 50 85% 85%;
-    
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--construction-teal)) 0%, hsl(180 48% 35%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(var(--construction-gold)) 0%, hsl(45 100% 50%) 100%);
-    
-    /* Shadows */
-    --shadow-construction: 0 10px 40px -10px hsl(var(--construction-teal) / 0.3);
-    --shadow-soft: 0 2px 20px -2px hsl(180 20% 50% / 0.1);
-    
-    /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    
-    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -82,26 +85,26 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 180 48% 8%;
-    --foreground: 0 0% 98%;
+    --background: 215 60% 7%;
+    --foreground: 210 30% 96%;
 
-    --card: 180 48% 12%;
-    --card-foreground: 0 0% 98%;
+    --card: 215 55% 11%;
+    --card-foreground: 210 30% 96%;
 
-    --popover: 180 48% 12%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 215 55% 11%;
+    --popover-foreground: 210 30% 96%;
 
-    --primary: 180 48% 85%;
-    --primary-foreground: 180 48% 15%;
+    --primary: 178 44% 65%;
+    --primary-foreground: 215 68% 10%;
 
-    --secondary: 180 30% 20%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 215 40% 16%;
+    --secondary-foreground: 210 30% 96%;
 
-    --muted: 180 30% 20%;
-    --muted-foreground: 180 20% 70%;
+    --muted: 215 40% 16%;
+    --muted-foreground: 210 20% 72%;
 
-    --accent: 50 100% 50%;
-    --accent-foreground: 0 0% 10%;
+    --accent: 189 60% 50%;
+    --accent-foreground: 215 68% 10%;
 
     /* Brand */
     --whatsapp: 142 70% 45%;
@@ -110,20 +113,20 @@ All colors MUST be HSL.
     --destructive: 0 62.8% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 180 30% 20%;
-    --input: 180 30% 20%;
-    --ring: 180 48% 70%;
-    
-    --construction-teal: 180 48% 85%;
-    --construction-gold: 50 100% 50%;
-    --construction-teal-light: 180 40% 30%;
-    --construction-gold-light: 50 85% 30%;
+    --border: 215 40% 20%;
+    --input: 215 40% 20%;
+    --ring: 189 60% 50%;
+
+    --construction-teal: 178 44% 65%;
+    --construction-gold: 189 60% 50%;
+    --construction-teal-light: 215 40% 18%;
+    --construction-gold-light: 189 50% 22%;
   }
 }
 
 /* Blueprint pattern background */
 .blueprint-pattern {
-  background-color: hsl(180 48% 28%);
+  background-color: hsl(215 68% 12%);
   background-image: 
     linear-gradient(rgba(255, 255, 255, 0.05) 2px, transparent 2px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 2px, transparent 2px),
@@ -134,12 +137,13 @@ All colors MUST be HSL.
 }
 
 .dark .blueprint-pattern {
-  background-color: hsl(180 48% 12%);
+  background-color: hsl(215 60% 7%);
 }
 
 /* Geometric accent lines */
 .geometric-accent {
   position: relative;
+  padding-top: 1rem;
 }
 
 .geometric-accent::before {
@@ -147,9 +151,27 @@ All colors MUST be HSL.
   position: absolute;
   top: 0;
   left: 0;
-  width: 60px;
-  height: 4px;
-  background: var(--gradient-gold);
+  width: 48px;
+  height: 3px;
+  background: hsl(var(--accent));
+}
+
+/* Editorial eyebrow label — small caps, tracked out */
+.eyebrow {
+  @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: hsl(var(--accent));
+  display: inline-block;
+}
+
+/* Magazine-style rule */
+.hairline {
+  border-top: 1px solid hsl(var(--border));
 }
 
 /* Scroll animations */
@@ -180,33 +202,33 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-body antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight;
+    @apply font-heading font-semibold tracking-tight text-foreground;
   }
-  
+
   h1 {
-    @apply text-4xl md:text-5xl lg:text-6xl;
+    @apply text-4xl md:text-5xl lg:text-6xl leading-[1.05];
   }
-  
+
   h2 {
-    @apply text-3xl md:text-4xl lg:text-5xl;
+    @apply text-3xl md:text-4xl lg:text-5xl leading-[1.1];
   }
-  
+
   h3 {
-    @apply text-2xl md:text-3xl;
+    @apply text-2xl md:text-3xl leading-tight;
   }
-  
+
   /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
   }
-  
+
   /* Section spacing */
   section {
-    @apply py-16 md:py-24;
+    @apply py-20 md:py-28;
   }
 }
