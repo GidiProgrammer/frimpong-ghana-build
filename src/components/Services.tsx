@@ -42,13 +42,14 @@ const Services = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <AnimatedSection className="text-center mb-16">
-            <div className="geometric-accent inline-block mb-4">
-              <h2 className="text-primary">Our Services</h2>
+          <AnimatedSection className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-border pb-10">
+            <div className="max-w-xl">
+              <span className="eyebrow mb-4">What we do</span>
+              <h2 className="text-primary mt-4">Services built on engineering rigor.</h2>
             </div>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Comprehensive construction solutions tailored to meet your unique
-              requirements
+            <p className="text-base text-muted-foreground max-w-md md:text-right">
+              From single-family homes to commercial infrastructure — every
+              engagement is planned, costed and supervised in-house.
             </p>
           </AnimatedSection>
 
@@ -64,7 +65,7 @@ const Services = () => {
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                 >
-                  <Card className="group hover:shadow-construction transition-all duration-300 border-border overflow-hidden h-full">
+                  <Card className="group hover:shadow-editorial transition-all duration-300 border-border bg-card rounded-none overflow-hidden h-full">
                     <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
                       <CardContent className="p-8">
                         <div className="mb-6">
