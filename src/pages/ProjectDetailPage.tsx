@@ -1,6 +1,6 @@
 import { ArrowLeft, MapPin, Calendar, Building2, Clock } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { sanityClient, imgSrc } from "@/lib/sanity";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link, useParams, useNavigate } from "react-router-dom";
@@ -15,45 +15,32 @@ const ProjectDetailPage = () => {
   const { data: project, isLoading } = useQuery({
     queryKey: ["project", id],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("projects")
-        .select("*")
-        .eq("id", id)
-        .single();
-
-      if (error) throw error;
-      return data;
+      return await sanityClient.fetch<any>(
+        `*[_type == "project" && _id == $id][0]{
+          _id, title, description, category, location, completionDate, mainImage, gallery
+        }`,
+        { id }
+      );
     },
     enabled: !!id,
   });
 
-  const { data: galleryImages = [] } = useQuery({
-    queryKey: ["project-images", id],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("project_images")
-        .select("*")
-        .eq("project_id", id)
-        .order("display_order");
-
-      if (error) throw error;
-      return data;
-    },
-    enabled: !!id,
-  });
+  const galleryImages = (project?.gallery ?? []).map((g: any, i: number) => ({
+    id: g._key ?? String(i),
+    image_url: imgSrc(g, 1600),
+    caption: g.caption ?? null,
+    display_order: i,
+  }));
 
   const { data: relatedProjects } = useQuery({
     queryKey: ["related-projects", project?.category, id],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("projects")
-        .select("*")
-        .eq("category", project?.category)
-        .neq("id", id)
-        .limit(3);
-
-      if (error) throw error;
-      return data;
+      return await sanityClient.fetch<any[]>(
+        `*[_type == "project" && category == $cat && _id != $id][0..2]{
+          _id, title, location, mainImage
+        }`,
+        { cat: project?.category, id }
+      );
     },
     enabled: !!project?.category,
   });
@@ -121,7 +108,7 @@ const ProjectDetailPage = () => {
       {/* Image Gallery Section */}
       <section className="pt-20">
         <ProjectImageGallery
-          mainImage={project.image_url}
+          mainImage={project.mainImage ? imgSrc(project.mainImage, 1800) : null}
           galleryImages={galleryImages}
           projectTitle={project.title}
         />
@@ -161,7 +148,7 @@ const ProjectDetailPage = () => {
                     </div>
                   </div>
                 )}
-                {project.completion_date && (
+                {project.completionDate && (
                   <div className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border/50 shadow-soft">
                     <div className="p-2.5 bg-accent/10 rounded-lg">
                       <Calendar className="h-5 w-5 text-accent" />
@@ -169,7 +156,7 @@ const ProjectDetailPage = () => {
                     <div>
                       <p className="text-xs text-muted-foreground uppercase tracking-wide">Completed</p>
                       <p className="font-medium text-foreground">
-                        {new Date(project.completion_date).toLocaleDateString('en-US', { 
+                        {new Date(project.completionDate).toLocaleDateString('en-US', { 
                           month: 'long', 
                           year: 'numeric' 
                         })}
@@ -219,21 +206,21 @@ const ProjectDetailPage = () => {
                 Related Projects
               </h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {relatedProjects.map((relatedProject, index) => (
+                {relatedProjects.map((relatedProject: any, index: number) => (
                   <motion.div
-                    key={relatedProject.id}
+                    key={relatedProject._id}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: index * 0.1 }}
                   >
                     <Link
-                      to={`/projects/${relatedProject.id}`}
+                      to={`/projects/${relatedProject._id}`}
                       className="group block bg-card rounded-xl overflow-hidden shadow-soft hover:shadow-construction transition-all duration-300 border border-border/50"
                     >
                       <div className="relative h-48 overflow-hidden">
                         <img
-                          src={relatedProject.image_url || "/placeholder.svg"}
+                          src={imgSrc(relatedProject.mainImage, 600, 400)}
                           alt={relatedProject.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
