@@ -1,16 +1,16 @@
 import { User } from "lucide-react";
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { sanityClient, imgSrc } from "@/lib/sanity";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
 import AnimatedSection from "./AnimatedSection";
 
 interface TeamMember {
-  id: string;
+  _id: string;
   name: string;
   position: string;
   qualification: string | null;
-  display_order: number;
+  photo?: any;
 }
 
 const Team = () => {
@@ -21,14 +21,11 @@ const Team = () => {
   useEffect(() => {
     const fetchTeamMembers = async () => {
       try {
-        const { data, error } = await supabase
-          .from('team_members')
-          .select('*')
-          .eq('active', true)
-          .order('display_order', { ascending: true });
-
-        if (error) throw error;
-        
+        const data = await sanityClient.fetch<TeamMember[]>(
+          `*[_type == "teamMember" && active == true] | order(displayOrder asc){
+            _id, name, position, qualification, photo
+          }`
+        );
         setTeamMembers(data || []);
       } catch (error: any) {
         console.error('Error fetching team members:', error);
@@ -79,7 +76,7 @@ const Team = () => {
             ) : teamMembers.length > 0 ? (
               teamMembers.map((member, index) => (
                 <motion.div
-                  key={member.id}
+                  key={member._id}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
@@ -87,11 +84,19 @@ const Team = () => {
                   whileHover={{ y: -8 }}
                   className="bg-card p-8 rounded-xl shadow-soft hover:shadow-construction transition-shadow duration-300 text-center group"
                 >
-                  <motion.div 
-                    className="w-24 h-24 bg-construction-teal-light rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary transition-colors duration-300"
+                  <motion.div
+                    className="w-24 h-24 bg-construction-teal-light rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary transition-colors duration-300 overflow-hidden"
                     whileHover={{ scale: 1.1 }}
                   >
-                    <User className="h-12 w-12 text-primary group-hover:text-white transition-colors" />
+                    {member.photo ? (
+                      <img
+                        src={imgSrc(member.photo, 200, 200)}
+                        alt={member.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <User className="h-12 w-12 text-primary group-hover:text-white transition-colors" />
+                    )}
                   </motion.div>
                   <h3 className="text-xl font-bold text-primary mb-2 group-hover:text-accent transition-colors">
                     {member.name}

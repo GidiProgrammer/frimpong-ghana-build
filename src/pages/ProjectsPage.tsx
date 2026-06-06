@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { MapPin, Calendar, ArrowLeft, Filter } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { sanityClient, imgSrc } from "@/lib/sanity";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -14,13 +14,11 @@ const ProjectsPage = () => {
   const { data: projects, isLoading } = useQuery({
     queryKey: ["all-projects"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("projects")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (error) throw error;
-      return data;
+      return await sanityClient.fetch<any[]>(
+        `*[_type == "project"] | order(displayOrder asc, _createdAt desc){
+          _id, title, description, category, location, completionDate, mainImage
+        }`
+      );
     },
   });
 
@@ -119,9 +117,9 @@ const ProjectsPage = () => {
               className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
             >
               <AnimatePresence mode="popLayout">
-                {filteredProjects.map((project, index) => (
+                {filteredProjects.map((project: any, index: number) => (
                   <motion.div
-                    key={project.id}
+                    key={project._id}
                     layout
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -129,12 +127,12 @@ const ProjectsPage = () => {
                     transition={{ duration: 0.3, delay: index * 0.05 }}
                   >
                     <Link
-                      to={`/projects/${project.id}`}
+                      to={`/projects/${project._id}`}
                       className="group block bg-card rounded-xl overflow-hidden shadow-soft hover:shadow-construction transition-all duration-300 cursor-pointer"
                     >
                       <div className="relative h-56 overflow-hidden">
                         <motion.img
-                          src={project.image_url || "/placeholder.svg"}
+                          src={imgSrc(project.mainImage, 800, 600)}
                           alt={project.title}
                           className="w-full h-full object-cover"
                           whileHover={{ scale: 1.1 }}
@@ -146,10 +144,10 @@ const ProjectsPage = () => {
                             <MapPin className="h-4 w-4 mr-1" />
                             {project.location}
                           </div>
-                          {project.completion_date && (
+                          {project.completionDate && (
                             <div className="flex items-center text-white text-sm">
                               <Calendar className="h-4 w-4 mr-1" />
-                              {new Date(project.completion_date).getFullYear()}
+                              {new Date(project.completionDate).getFullYear()}
                             </div>
                           )}
                         </div>
