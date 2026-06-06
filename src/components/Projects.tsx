@@ -1,6 +1,6 @@
 import { MapPin, ArrowRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { sanityClient, imgSrc } from "@/lib/sanity";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import AnimatedSection from "./AnimatedSection";
@@ -9,14 +9,11 @@ const Projects = () => {
   const { data: projects, isLoading } = useQuery({
     queryKey: ["featured-projects"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("projects")
-        .select("*")
-        .eq("featured", true)
-        .order("created_at", { ascending: false });
-
-      if (error) throw error;
-      return data;
+      return await sanityClient.fetch<any[]>(
+        `*[_type == "project" && featured == true] | order(displayOrder asc, _createdAt desc){
+          _id, title, description, category, location, mainImage
+        }`
+      );
     },
   });
 
@@ -53,7 +50,7 @@ const Projects = () => {
             >
               <div className="lg:col-span-8 relative overflow-hidden bg-card shadow-editorial">
                 <motion.img
-                  src={featured.image_url || "/placeholder.svg"}
+                  src={imgSrc(featured.mainImage, 1400, 900)}
                   alt={featured.title}
                   className="w-full h-[420px] md:h-[520px] object-cover"
                   whileHover={{ scale: 1.04 }}
@@ -92,9 +89,9 @@ const Projects = () => {
                 <p className="text-muted-foreground">No featured projects available yet.</p>
               </div>
             ) : (
-              rest.map((project, index) => (
+              rest.map((project: any, index: number) => (
                 <motion.div
-                  key={project.id}
+                  key={project._id}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
@@ -104,7 +101,7 @@ const Projects = () => {
                 >
                   <div className="relative h-64 overflow-hidden bg-card mb-5">
                     <motion.img
-                      src={project.image_url || "/placeholder.svg"}
+                      src={imgSrc(project.mainImage, 800, 600)}
                       alt={project.title}
                       className="w-full h-full object-cover"
                       whileHover={{ scale: 1.08 }}
