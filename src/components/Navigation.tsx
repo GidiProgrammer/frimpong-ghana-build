@@ -39,10 +39,10 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] ${
         isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-soft py-2"
-          : "bg-transparent py-4"
+          ? "bg-background/60 backdrop-blur-2xl py-2"
+          : "bg-background/40 backdrop-blur-2xl py-4"
       }`}
     >
       <div className="container mx-auto px-4">
@@ -140,7 +140,7 @@ const Navigation = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 bg-background/95 backdrop-blur-md rounded-lg mt-2 animate-fade-in">
+          <div className="md:hidden py-4 bg-background/70 backdrop-blur-2xl border border-white/10 rounded-xl mt-2 animate-fade-in">
             {navLinks.map((link) => (
               <button
                 key={link.name}
