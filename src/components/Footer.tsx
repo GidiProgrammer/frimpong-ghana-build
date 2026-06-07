@@ -91,15 +91,15 @@ const Footer = () => {
                   />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-bold text-lg leading-tight">
+                  <span className="font-bold text-lg leading-tight text-white">
                     I.K. Frimpong
                   </span>
-                  <span className="text-xs text-white/80">
+                  <span className="text-xs text-white/70">
                     Construction Co. Ltd.
                   </span>
                 </div>
               </div>
-              <p className="text-gray-300 dark:text-gray-400 text-sm leading-relaxed mb-4">
+              <p className="text-white/70 text-sm leading-relaxed mb-4">
                 {tagline} since {establishedYear}.
               </p>
               
@@ -124,7 +124,7 @@ const Footer = () => {
 
             {/* Quick Links */}
             <div>
-              <h4 className="font-bold text-lg mb-6">Quick Links</h4>
+              <h4 className="font-bold text-lg mb-6 text-white">Quick Links</h4>
               <ul className="space-y-3">
                 {["Home", "About", "Services", "Projects", "Team", "Contact"].map(
                   (link) => (
@@ -135,7 +135,7 @@ const Footer = () => {
                             .querySelector(`#${link.toLowerCase()}`)
                             ?.scrollIntoView({ behavior: "smooth" })
                         }
-                        className="text-gray-300 dark:text-gray-400 hover:text-accent transition-colors text-sm"
+                        className="text-white/70 hover:text-accent transition-colors text-sm"
                       >
                         {link}
                       </button>
@@ -147,17 +147,17 @@ const Footer = () => {
 
             {/* Contact */}
             <div>
-              <h4 className="font-bold text-lg mb-6">Contact Us</h4>
+              <h4 className="font-bold text-lg mb-6 text-white">Contact Us</h4>
               <ul className="space-y-4">
                 <li className="flex items-start space-x-3">
                   <MapPin className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                  <span className="text-gray-300 dark:text-gray-400 text-sm">
+                  <span className="text-white/70 text-sm">
                     {address}
                   </span>
                 </li>
                 <li className="flex items-start space-x-3">
                   <Phone className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                  <div className="text-gray-300 dark:text-gray-400 text-sm space-y-1">
+                  <div className="text-white/70 text-sm space-y-1">
                     <a href={`tel:+233${phonePrimary.replace(/^0/, '')}`} className="block hover:text-accent transition-colors">
                       {phonePrimary}
                     </a>
@@ -170,7 +170,7 @@ const Footer = () => {
                   <Mail className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
                   <a
                     href={`mailto:${contactEmail}`}
-                    className="text-gray-300 dark:text-gray-400 hover:text-accent transition-colors text-sm"
+                    className="text-white/70 hover:text-accent transition-colors text-sm"
                   >
                     {contactEmail}
                   </a>
@@ -180,8 +180,8 @@ const Footer = () => {
 
             {/* Newsletter */}
             <div>
-              <h4 className="font-bold text-lg mb-6">Newsletter</h4>
-              <p className="text-gray-300 dark:text-gray-400 text-sm mb-4">
+              <h4 className="font-bold text-lg mb-6 text-white">Newsletter</h4>
+              <p className="text-white/70 text-sm mb-4">
                 Subscribe for project updates and construction insights.
               </p>
               <form onSubmit={handleNewsletterSubmit} className="space-y-3">
@@ -190,7 +190,7 @@ const Footer = () => {
                   placeholder="Your email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:border-accent"
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-accent"
                   required
                 />
                 <Button 
@@ -211,13 +211,13 @@ const Footer = () => {
           </div>
 
           {/* Bottom Bar */}
-          <div className="border-t border-gray-700 dark:border-gray-800 pt-8">
+          <div className="border-t border-white/15 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-              <p className="text-gray-400 dark:text-gray-500 text-sm text-center md:text-left">
+              <p className="text-white/50 text-sm text-center md:text-left">
                 © {currentYear} I.K. Frimpong Construction Co. Ltd. All Rights
                 Reserved.
               </p>
-              <div className="flex items-center space-x-6 text-sm text-gray-400 dark:text-gray-500">
+              <div className="flex items-center space-x-6 text-sm text-white/50">
                 <button className="hover:text-accent transition-colors">
                   Privacy Policy
                 </button>
