@@ -19,8 +19,8 @@ const Hero = () => {
           alt="I.K. Frimpong Construction site in Ghana"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[hsl(215_68%_8%)]/95 via-[hsl(215_68%_12%)]/85 to-[hsl(189_56%_25%)]/70" />
-        <div className="absolute inset-0 blueprint-pattern opacity-30 mix-blend-overlay" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[hsl(215_68%_6%)]/98 via-[hsl(215_68%_10%)]/90 to-[hsl(189_56%_20%)]/75" />
+        <div className="absolute inset-0 blueprint-pattern opacity-20 mix-blend-overlay" />
       </div>
 
       {/* Decorative editorial grid lines */}
