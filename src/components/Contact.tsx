@@ -131,7 +131,7 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="bg-secondary min-h-screen flex items-center">
+    <section id="contact" className="bg-secondary h-screen flex items-center overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
