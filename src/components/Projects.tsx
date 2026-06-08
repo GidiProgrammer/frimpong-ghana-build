@@ -21,7 +21,7 @@ const Projects = () => {
   const rest = projects?.slice(1) ?? [];
 
   return (
-    <section id="projects" className="bg-secondary">
+    <section id="projects" className="bg-secondary min-h-screen flex items-center">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Editorial header */}

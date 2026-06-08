@@ -21,7 +21,7 @@ const About = () => {
   const vision = getValue('vision', 'To be a leading force in Ghana\'s construction industry recognized for quality, trust, and innovation.');
 
   return (
-    <section id="about" className="bg-secondary">
+    <section id="about" className="bg-secondary min-h-screen flex items-center">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* About Content */}
