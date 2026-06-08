@@ -41,13 +41,13 @@ const Navigation = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] ${
         isScrolled
-          ? "bg-background/25 backdrop-blur-2xl py-2"
-          : "bg-background/15 backdrop-blur-2xl py-4"
+          ? "bg-background/25 backdrop-blur-2xl py-1"
+          : "bg-background/15 backdrop-blur-2xl py-2"
       }`}
     >
       <div className="container mx-auto px-4">
         <div className={`flex items-center justify-between transition-all duration-500 ${
-          isScrolled ? "h-16" : "h-20"
+          isScrolled ? "h-12" : "h-14"
         }`}>
           {/* Logo */}
           <button 

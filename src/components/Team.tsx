@@ -43,7 +43,7 @@ const Team = () => {
   }, [toast]);
 
   return (
-    <section id="team" className="bg-background">
+    <section id="team" className="bg-background min-h-screen flex items-center">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
