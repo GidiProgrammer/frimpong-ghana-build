@@ -10,7 +10,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative h-screen flex items-center overflow-hidden bg-primary text-primary-foreground"
+      className="relative min-h-screen flex items-center bg-primary text-primary-foreground"
     >
       {/* Background image with deep navy editorial overlay */}
       <div className="absolute inset-0 z-0">
@@ -30,7 +30,7 @@ const Hero = () => {
         <div className="absolute top-0 bottom-0 right-[16.6%] w-px bg-white/5" />
       </div>
 
-      <div className="container mx-auto px-4 relative z-10 pb-12">
+      <div className="container mx-auto px-4 relative z-10 pt-24 pb-12">
         <div className="grid lg:grid-cols-12 gap-10 items-end">
           {/* Left: editorial headline */}
           <div className="lg:col-span-8 space-y-8 animate-fade-up">

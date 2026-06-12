@@ -231,4 +231,10 @@ All colors MUST be HSL.
   section {
     @apply py-20 md:py-28;
   }
+
+  /* Toast/notification landmark wrappers render as <section> — they must not
+     receive page-section padding or they create phantom space at the top */
+  section[aria-label*="Notifications"] {
+    padding: 0;
+  }
 }
