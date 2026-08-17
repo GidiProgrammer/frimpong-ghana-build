@@ -89,6 +89,13 @@ const Navigation = () => {
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-gold transition-all duration-300 group-hover:w-full"></span>
               </button>
             ))}
+            <Link
+              to="/blog"
+              className="relative text-sm text-foreground hover:text-primary transition-colors font-medium group py-2"
+            >
+              Blog
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-gold transition-all duration-300 group-hover:w-full"></span>
+            </Link>
             <Button
               onClick={() => scrollToSection("#contact")}
               className="bg-gradient-gold hover:opacity-90 transition-all duration-300 hover:scale-105"
@@ -150,6 +157,13 @@ const Navigation = () => {
                 {link.name}
               </button>
             ))}
+            <Link
+              to="/blog"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block w-full text-left py-3 px-4 hover:bg-secondary transition-colors rounded-md"
+            >
+              Blog
+            </Link>
             <div className="px-4 pt-2 space-y-2">
               <Button
                 onClick={() => scrollToSection("#contact")}
